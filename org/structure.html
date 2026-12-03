@@ -522,6 +522,26 @@ tbody tr:hover{background:var(--red-tint);}
 .cas-tip{font-size:11.5px;color:var(--text-400);margin-top:6px;}
 .cas-note{font-size:11.5px;color:var(--text-400);margin:-8px 0 14px;}
 #f-cost:disabled,#f-type:disabled{background:#eef0f4;color:var(--text-600);cursor:not-allowed;}
+
+#panel-accounting{display:none!important;} /* 签约信息模块已去除 */
+
+#modalEntity input:disabled{background:#eef0f4;color:var(--text-600);cursor:default;}
+
+.staff-group td{background:#F4F6FA;font-size:12.5px;font-weight:700;color:var(--text-900);padding:9px 14px!important;border-top:1px solid var(--line);}
+.staff-group .sg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;}
+.staff-group.adm .sg-dot{background:var(--red);}
+.staff-group.nor .sg-dot{background:#9AA3B5;}
+.staff-group .sg-n{margin-left:8px;font-size:11.5px;font-weight:600;color:var(--text-600);background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 8px;}
+.staff-group .sg-desc{margin-left:10px;font-size:11.5px;font-weight:400;color:var(--text-400);}
+.sg-empty{color:var(--text-400);font-size:12px;text-align:center;}
+tr.staff-adm td:first-child{font-weight:600;}
+.role-plain{color:var(--text-600);font-size:12.5px;}
+
+.role-adm{display:inline-flex;align-items:center;gap:5px;background:var(--red-light);color:var(--red-dark);border:1px solid #F5C9C6;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;}
+.role-adm svg{width:12px;height:12px;}
+.role-emp{color:var(--text-600);font-size:12.5px;}
+
+.ap-grp{font-size:10.5px;color:#5B3E86;background:#F1ECF8;border:1px solid #D9CFEA;border-radius:4px;padding:0 5px;margin-left:4px;}
 </style>
 </head>
 <body>
@@ -657,7 +677,7 @@ tbody tr:hover{background:var(--red-tint);}
       <section class="view active" id="view-org">
         <div class="page-head">
           <div><h1>组织架构</h1><div class="sub">维护企业主体下的组织层级</div></div>
-          <button class="btn btn-primary" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>新增组织</button>
+          <button class="btn btn-primary" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>新增部门</button>
         </div>
 
         <div class="org-layout">
@@ -677,8 +697,8 @@ tbody tr:hover{background:var(--red-tint);}
               </div>
               <span class="node-status-tag off" id="dStatusTag" style="display:none;margin-left:10px;">已禁用</span>
               <div class="actions">
-                <button class="btn btn-ghost btn-sm" id="editNodeBtn" onclick="editNode()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>编辑节点</button>
-                <button class="btn btn-ghost btn-sm" id="toggleNodeBtn" onclick="toggleNodeStatusClick()"></button>
+                <button class="btn btn-ghost btn-sm" id="viewEntityBtn" onclick="viewEntity()" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>查看企业</button>
+                <button class="btn btn-ghost btn-sm" id="editNodeBtn" onclick="editNode()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>编辑部门</button>
                 <button class="btn btn-ghost btn-sm" id="deleteNodeBtn" style="color:var(--danger);" onclick="openDeleteNode()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>删除部门</button>
               </div>
             </div>
@@ -691,14 +711,13 @@ tbody tr:hover{background:var(--red-tint);}
             <div class="dtabs" id="dTabs">
               <div class="dtab active" data-tab="staff">员工账号</div>
               <div class="dtab" data-tab="vehicle">车辆</div>
-              <div class="dtab" data-tab="accounting" id="tabAccounting">签约信息</div>
             </div>
 
             <!-- 员工账号 -->
             <div class="dpanel active" id="panel-staff">
               <div class="toolbar">
                 <input class="input-sm" placeholder="搜索姓名 / 手机号" oninput="filterStaff(this.value)">
-                <select class="select-sm"><option>全部角色</option><option>车队经理</option><option>财务专员</option><option>普通车管员</option></select>
+                <select class="select-sm" onchange="filterStaffRole(this.value)"><option value="">全部角色</option><option value="adm">企业管理员</option><option value="emp">企业员工</option></select>
                 <select class="select-sm"><option>全部状态</option><option>启用</option><option>禁用</option></select>
                 <button class="btn btn-ghost btn-sm" style="margin-left:auto;" onclick="openImport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 11l4 4 4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>导入账号</button>
               </div>
@@ -817,15 +836,15 @@ tbody tr:hover{background:var(--red-tint);}
 <!-- ============ 创建/编辑节点 弹窗 ============ -->
 <div class="modal-overlay" id="modalNode">
   <div class="modal">
-    <div class="modal-head"><h3 id="modalTitle">新增组织</h3><div class="modal-close" onclick="closeModal('modalNode')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></div></div>
+    <div class="modal-head"><h3 id="modalTitle">新增部门</h3><div class="modal-close" onclick="closeModal('modalNode')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></div></div>
     <div class="modal-body">
-      <div class="form-row"><label>组织名称<span class="req">*</span></label><input id="f-name" placeholder="请输入组织名称，如 华东分公司"></div>
+      <div class="form-row"><label>部门名称<span class="req">*</span></label><input id="f-name" placeholder="请输入部门名称，如 华东分公司"></div>
       <div class="form-row"><label>上级组织<span class="req" id="f-parent-req">*</span></label>
         <input type="hidden" id="f-parent">
         <div class="cas" id="f-cas"></div>
       </div>
       <div class="form-2col">
-        <div class="form-row"><label>组织类型</label>
+        <div class="form-row"><label>类型</label>
           <select id="f-type" disabled><option value="dept" selected>部门</option></select>
         </div>
         <div class="form-row"><label>成本归属主体</label>
@@ -833,10 +852,6 @@ tbody tr:hover{background:var(--red-tint);}
         </div>
       </div>
       <div class="cas-note" id="f-cost-note">成本归属主体自动取上级组织中最近的已签约主体，不可修改。</div>
-      <div class="form-row"><label>部门负责人<span class="req" id="f-leader-req" style="display:none;">*</span></label>
-        <select id="f-leader"></select>
-        <div class="tpl-note" style="margin-top:6px;" id="f-leader-tip">部门负责人会作为审批人，处理审批流程中「部门负责人」类节点的审批；仅管理类账号才能当部门负责人。</div>
-      </div>
     </div>
     <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('modalNode')">取消</button><button class="btn btn-primary" onclick="saveNodeModal()" id="nodeModalConfirmBtn">确认创建</button></div>
   </div>
@@ -1158,6 +1173,8 @@ const staff = {
   s12:{name:'赵敏',phone:'138 0000 4444',role:'财务专员',status:true,ct:'2026-01-09',pendingApprovals:1,pendingOrders:2},
   s13:{name:'陈杰',phone:'138 0000 5555',role:'普通车管员',status:true,ct:'2026-06-28',pendingApprovals:0,pendingOrders:0},
 };
+const ENTITY_SUPERS={n1:['王督'],n2:['张三','李四'],n5:['周强']}; /* 各签约企业的超级管理员（演示数据） */
+Object.values(nodes).forEach(n=>{n.status=true}); /* 部门不支持禁用 */
 // 车辆：id, plate(车牌号), vin(车架号), model(车型名称), status(启用/禁用)
 const vehicles = {
   v1:{plate:'苏B·D0001',vin:'LSGJA52U0LA000001',model:'解放 J6P 牵引车',status:true},
@@ -1248,11 +1265,9 @@ function buildTree(id,container){
     ? `<div class="nicon root" style="color:var(--red);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${houseIcon}</svg></div>`
     : '';
   const signedBadge = node.signed
-    ? `<span class="badge signed">已签约</span>`
+    ? `<span class="badge signed">签约主体</span>`
     : '';
-  const disabledBadge = (!isRoot && !node.status)
-    ? `<span class="node-status-tag off">已禁用</span>`
-    : '';
+  const disabledBadge = '';
   nodeEl.innerHTML=`
     <svg class="caret ${kids.length?'':'empty'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
     ${rootIcon}${signedIcon}
@@ -1305,43 +1320,25 @@ function renderDetail(){
   document.getElementById('dName').textContent=node.name;
   const parentName=node.parent?nodes[node.parent].name:'—（顶级节点）';
   document.getElementById('dMeta').innerHTML=
-    `<span class="pill gray">部门</span>`+
-    (node.signed?`<span class="pill red">已签约</span>`:'')+
-    `<span>上级：${parentName}</span><span>·</span><span>主体：${node.entity}</span><span>·</span>`+
-    (node.leader&&staff[node.leader]?`<span>负责人：${staff[node.leader].name}</span>`:`<span class="pill" style="background:var(--warning-light);color:var(--warning);">未设负责人</span>`);
+    `<span class="pill gray">${node.signed?'企业':'部门'}</span>`+
+    (node.signed?`<span class="pill red">签约主体</span>`:'')+
+    `<span>上级：${parentName}</span><span>·</span><span>主体：${node.entity}</span>`+
+    (node.signed?`<span>·</span><span>超级管理员：<b style="color:var(--text-900);font-weight:600;">${(ENTITY_SUPERS[node.id]||[]).join('、')||'未设置'}</b></span>`:'');
 
-  // 签约信息 tab 显隐
-  const tabAcct=document.getElementById('tabAccounting');
-  if(node.signed){ tabAcct.classList.remove('hidden'); }
-  else{ tabAcct.classList.add('hidden'); if(document.getElementById('panel-accounting').classList.contains('active')) switchTab('staff'); }
 
   // 启用/禁用、删除部门（顶级企业主体节点不支持）
   const isRootNode = node.parent===null;
-  const toggleBtn=document.getElementById('toggleNodeBtn');
-  const deleteBtn=document.getElementById('deleteNodeBtn');
-  if(isRootNode){
-    toggleBtn.style.display='none';
-    deleteBtn.style.display='none';
-  }else{
-    toggleBtn.style.display='';
-    deleteBtn.style.display='';
-    if(node.status){
-      toggleBtn.style.color='';
-      toggleBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>禁用节点`;
-    }else{
-      toggleBtn.style.color='var(--success)';
-      toggleBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>恢复启用`;
-    }
-  }
-  document.getElementById('dStatusTag').style.display = (!isRootNode && !node.status) ? '' : 'none';
-  document.getElementById('nodeDisabledBanner').style.display = (!isRootNode && !node.status) ? '' : 'none';
+  /* 部门不支持禁用；签约主体（企业）只能查看，不支持编辑、删除 */
+  document.getElementById('editNodeBtn').style.display = node.signed ? 'none' : '';
+  document.getElementById('deleteNodeBtn').style.display = (isRootNode||node.signed) ? 'none' : '';
+  document.getElementById('viewEntityBtn').style.display = node.signed ? '' : 'none';
+  document.getElementById('dStatusTag').style.display = 'none';
+  document.getElementById('nodeDisabledBanner').style.display = 'none';
 
   // 员工表
   renderStaff();
   // 车辆表
   renderVehicle();
-  // 签约信息
-  if(node.signed) fillAccounting(node.accounting);
 }
 
 function renderStaff(){
@@ -1353,16 +1350,20 @@ function renderStaff(){
     body.innerHTML=`<tr><td colspan="6"><div class="empty-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2"/></svg><div>该节点下暂无员工账号</div></div></td></tr>`;
     return;
   }
+  const isAdm=sid=>staff[sid].role!=='普通车管员';
   list.forEach(sid=>{
     const s=staff[sid];
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${s.name}</td><td class="mono">${s.phone}</td><td>${s.role}</td>
+    tr.dataset.role=isAdm(sid)?'adm':'emp';
+    const roleCell=isAdm(sid)?`<span class="role-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>企业管理员</span>`:`<span class="role-emp">企业员工</span>`;
+    tr.innerHTML=`<td>${s.name}</td><td class="mono">${s.phone}</td><td>${roleCell}</td>
       <td><div class="toggle ${s.status?'on':''}" onclick="toggleStatus('${sid}',this)"></div></td>
       <td class="mono">${s.ct}</td>
       <td class="row-actions"><a onclick="openEditAccount('${sid}')">编辑</a><a class="danger" onclick="askOffboard('${sid}')">离职</a></td>`;
     body.appendChild(tr);
   });
 }
+function filterStaffRole(v){document.querySelectorAll('#staffBody tr').forEach(tr=>{if(tr.dataset.role)tr.style.display=(!v||tr.dataset.role===v)?'':'none'})}
 function filterStaff(q){
   q=q.trim().toLowerCase();
   document.querySelectorAll('#staffBody tr').forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none';});
@@ -1537,12 +1538,7 @@ function leaderOptions(cur){
   const ok=Object.entries(staff).filter(([k,s])=>s.status&&s.role!=='普通车管员');
   return '<option value="">（暂不设置）</option>'+ok.map(([k,s])=>`<option value="${k}" ${k===cur?'selected':''}>${s.name}（${s.role}）</option>`).join('');
 }
-function onLeaderReq(){
-  const top=!!editingNodeId&&!nodes[editingNodeId].parent;
-  document.getElementById('f-leader-req').style.display=top?'':'none';
-  const first=document.querySelector('#f-leader option');
-  if(first) first.textContent=top?'请选择负责人':'（暂不设置）';
-}
+function onLeaderReq(){}
 function nearestSigned(id){let c=id;while(c){if(nodes[c]&&nodes[c].signed)return nodes[c];c=nodes[c]?nodes[c].parent:null}return null}
 /* ===== 上级组织：级联选择 ===== */
 let casPath=[],casOpenState=false,casExclude=new Set();
@@ -1587,21 +1583,41 @@ function updateCost(){
 }
 function openCreate(){
   editingNodeId=null;
-  document.getElementById('modalTitle').textContent='新增组织';
+  document.getElementById('modalTitle').textContent='新增部门';
   document.getElementById('nodeModalConfirmBtn').textContent='确认新增';
   document.getElementById('f-name').value='';
   document.getElementById('f-parent-req').style.display='';
   casExclude=new Set();
   casInit(selectedId&&nodes[selectedId]?selectedId:null);
   updateCost();
-  document.getElementById('f-leader').innerHTML=leaderOptions(null);
-  onLeaderReq();
   openModal('modalNode');
 }
+function viewEntity(){
+  const node=nodes[selectedId];
+  const supers=ENTITY_SUPERS[node.id]||[];
+  let el=document.getElementById('modalEntity');
+  if(!el){el=document.createElement('div');el.id='modalEntity';el.className='modal-overlay';document.body.appendChild(el);el.onclick=e=>{if(e.target===el)el.classList.remove('open')}}
+  const path=node.parent?nodePath(node.parent):'—（顶级）';
+  el.innerHTML=`<div class="modal" style="width:520px;">
+    <div class="modal-head"><h3>查看企业</h3><div class="modal-close" onclick="document.getElementById('modalEntity').classList.remove('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></div></div>
+    <div class="modal-body">
+      <div class="form-row"><label>企业名称</label><input value="${node.name}" disabled></div>
+      <div class="form-row"><label>上级组织</label><input value="${path}" disabled></div>
+      <div class="form-2col">
+        <div class="form-row"><label>类型</label><input value="企业" disabled></div>
+        <div class="form-row"><label>签约主体</label><input value="${node.entity}" disabled></div>
+      </div>
+      <div class="form-row"><label>超级管理员</label><input value="${supers.length?supers.join('、'):'未设置'}" disabled></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="document.getElementById('modalEntity').classList.remove('open')">关闭</button></div>
+  </div>`;
+  el.classList.add('open');
+}
 function editNode(){
+  if(nodes[selectedId].signed){viewEntity();return}
   editingNodeId=selectedId;
   const node=nodes[selectedId];
-  document.getElementById('modalTitle').textContent='编辑组织';
+  document.getElementById('modalTitle').textContent='编辑部门';
   document.getElementById('nodeModalConfirmBtn').textContent='保存修改';
   document.getElementById('f-name').value=node.name;
   document.getElementById('f-parent-req').style.display=node.parent?'':'none';
@@ -1610,22 +1626,18 @@ function editNode(){
   while(changed){changed=false;Object.values(nodes).forEach(n=>{if(n.parent&&casExclude.has(n.parent)&&!casExclude.has(n.id)){casExclude.add(n.id);changed=true}})}
   casInit(node.parent);
   updateCost();
-  document.getElementById('f-leader').innerHTML=leaderOptions(node.leader||null);
-  onLeaderReq();
   openModal('modalNode');
 }
 function saveNodeModal(){
   const name=document.getElementById('f-name').value.trim();
-  if(!name){ showToast('请输入组织名称'); return; }
+  if(!name){ showToast('请输入部门名称'); return; }
   const parentVal=document.getElementById('f-parent').value || null;
   const isRoot=editingNodeId&&!nodes[editingNodeId].parent;
   if(!parentVal && !isRoot){ showToast('请选择上级组织'); return; }
-  const leader=document.getElementById('f-leader').value||null;
-  if(!parentVal && !leader){ showToast('顶级组织（集团）必须设置部门负责人'); return; }
   const costNode=parentVal?nearestSigned(parentVal):null;
   if(editingNodeId){
     const node=nodes[editingNodeId];
-    node.name=name; node.parent=parentVal; node.leader=leader;
+    node.name=name; node.parent=parentVal;
     if(!node.signed&&costNode) node.entity=costNode.entity;
     closeModal('modalNode');
     logAction('组织管理','编辑',`组织「${name}」`,'更新了组织基础信息');
@@ -1633,14 +1645,14 @@ function saveNodeModal(){
     showToast('组织信息已更新');
   }else{
     const id='n'+Date.now();
-    nodes[id]={id,name,type:'dept',parent:parentVal,entity:costNode?costNode.entity:'',signed:false,accounting:null,leader,status:true,staff:[],vehicle:[]};
+    nodes[id]={id,name,type:'dept',parent:parentVal,entity:costNode?costNode.entity:'',signed:false,accounting:null,status:true,staff:[],vehicle:[]};
     closeModal('modalNode');
     logAction('组织管理','新增',`组织「${name}」`,'新增了组织');
     selectedId=id;
     renderTree();
     document.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));
     renderDetail();
-    showToast('组织已新增');
+    showToast('部门已新增');
   }
 }
 
@@ -2038,12 +2050,12 @@ const AP=(function(){
   const MAX_MEMBERS=20;
 
   /* ---------- 配置项 ---------- */
-  const SRC=[['dept','所属部门负责人'],['up','上级部门负责人'],['member','指定成员']];
-  const SRC_HINT={dept:'订单所属部门的负责人',up:'从所属部门往上数第 N 级部门的负责人（支持 1～5 级）',cost:'从所属部门开始向上，找到最近一个已签约的部门，取它的负责人；所属部门本身已签约时，就是本部门负责人',top:'组织最顶层部门的负责人，不论订单属于哪个部门',member:'固定由选中的成员审批'};
+  const SRC=[['super','车辆所属企业的超级管理员'],['dept','车辆所属企业/部门的管理员'],['up','车辆所属上级企业/部门的管理员'],['member','指定成员']];
+  const SRC_HINT={super:'车辆所属企业（向上最近的企业节点）的超级管理员。开户时自动生成，一定能取到审批人；多人时任一人审批即可',dept:'车辆挂靠的企业或部门下的管理员，多人时任一人审批即可',up:'从车辆所属企业/部门往上数第 N 级的企业或部门的管理员（支持 1～5 级），多人时任一人审批即可',cost:'从所属部门开始向上，找到最近一个已签约的部门，取它的负责人；所属部门本身已签约时，就是本部门负责人',top:'组织最顶层部门的负责人，不论订单属于哪个部门',member:'固定由选中的成员审批'};
   const srcName=s=>SRC.find(x=>x[0]===s)[1];
-  const MODES={online:'线上选购',store:'到店检测'};
+  const MODES={online:'线上下单',store:'线下到店'};
   const BASIS={
-    vehicle:{t:'按下单车辆所属部门',d:'车辆挂靠在哪个部门，就使用哪个部门的审批规则。审批节点里的「所属部门负责人」，就是车辆所在部门的负责人。',e:'例：集团统一给南京分部的车下单，使用南京分部的规则，由南京分部负责人审批。'}
+    vehicle:{t:'按下单车辆所属部门',d:'车辆挂靠在哪个部门，就使用哪个部门的审批规则。审批节点里的「车辆所属企业/部门的管理员」，就是车辆所在企业或部门的管理员。',e:'例：集团统一给南京分部的车下单，使用南京分部的规则，由南京分部负责人审批。'}
   };
 
   let uid=1;const nid=()=>'ap'+(uid++);
@@ -2054,9 +2066,7 @@ const AP=(function(){
 
   let basis='vehicle';
   let RULES=[
-    {id:1,name:'集团默认审批规则',isDefault:true,enabled:true,pending:5,depts:['n1'],updated:'2026-11-12',steps:[
-      B([C([{f:'mode',v:'online'}],[B([C([{f:'amount',op:'<',v:1000}],[]),O([N('dept')])])]),
-         O([B([C([{f:'amount',op:'≤',v:5000}],[N('dept')]),O([N('dept'),N('up',{up:1}),N('up',{up:2})])])])])]},
+    {id:1,name:'默认审批规则',isDefault:true,enabled:true,pending:5,depts:['n1'],updated:'2026-11-12',steps:[N('super')]},
     {id:2,name:'华南大额加财务审核',enabled:true,pending:3,depts:['n7'],updated:'2026-11-15',steps:[
       N('dept'),B([C([{f:'amount',op:'>',v:10000}],[N('up',{up:1}),N('member',{members:['s12']})]),O([N('up',{up:1})])])]}
   ];
@@ -2080,7 +2090,7 @@ const AP=(function(){
   function condText(c){if(c.f==='mode')return `下单方式为${MODES[c.v]}`;return c.op==='介于'?`金额 ${fmt(c.v[0])}～${fmt(c.v[1])} 元`:`金额 ${c.op} ${fmt(c.v)} 元`}
   function walk(steps,fn){steps.forEach(s=>{fn(s,steps);if(s.t==='branch')s.cases.forEach(c=>walk(c.steps,fn))})}
   function usedBy(deptId,exceptId){return RULES.find(r=>r.id!==exceptId&&r.depts.includes(deptId))}
-  function nodeLabel(s){return s.src==='up'?`上 ${s.up} 级部门负责人`:srcName(s.src)}
+  function nodeLabel(s){return s.src==='up'?`车辆所属上 ${s.up} 级企业/部门的管理员`:srcName(s.src)}
 
   /* ---------- 页面路由 ---------- */
   function go(p,id){page=p;viewId=id||null;render();window.scrollTo(0,0)}
@@ -2111,7 +2121,22 @@ const AP=(function(){
       </div>
     </div>`;
   }
-  function toggleRule(id){const r=RULES.find(x=>x.id===id);r.enabled=!r.enabled;log(r.enabled?'启用':'停用',`审批规则「${r.name}」`,r.enabled?'启用审批规则':'停用审批规则，相关部门改为沿用上级规则');toast(r.enabled?'已启用':'已停用，相关部门改为沿用上级规则');render()}
+  function toggleRule(id){
+    const r=RULES.find(x=>x.id===id);
+    if(r.enabled){
+      const g=deleteImpact(r);
+      modal('停用审批规则',`<div class="del-warn"><div class="del-warn-icon">${ICON.warn}</div><div>
+        <div style="font-weight:600;margin-bottom:8px;">确定停用「${esc(r.name)}」吗？</div>
+        <div style="font-size:13px;color:var(--text-600);">停用只对<b style="color:var(--text-900);">新发起的审批订单</b>生效。停用后，以下部门的新订单将改为沿用上级规则：</div>
+        <ul class="block-list">${Object.entries(g).map(([to,ds])=>`<li>${ds.map(esc).join('、')} → <b style="color:var(--text-900);">${esc(to)}</b></li>`).join('')}</ul>
+        <div style="font-size:13px;color:var(--text-600);margin-top:10px;">${r.pending?`已发起的 <b style="color:var(--text-900);">${r.pending}</b> 张审批中订单，继续按原审批流程审批，不受影响。`:'目前没有使用这条规则的审批中订单。'}</div>
+        <div style="font-size:13px;color:var(--text-600);margin-top:6px;">停用后可以随时重新启用。</div></div></div>`,
+        `<button class="btn btn-ghost" onclick="AP.closeModal()">取消</button><button class="btn btn-danger" onclick="AP.confirmDisable(${r.id})">确认停用</button>`,520);
+      return;
+    }
+    r.enabled=true;log('启用',`审批规则「${r.name}」`,'启用审批规则');toast('已启用，对新发起的审批订单生效');render();
+  }
+  function confirmDisable(id){const r=RULES.find(x=>x.id===id);closeModal();r.enabled=!r.enabled;log(r.enabled?'启用':'停用',`审批规则「${r.name}」`,r.enabled?'启用审批规则':'停用审批规则，相关部门改为沿用上级规则');toast(r.enabled?'已启用':'已停用，相关部门改为沿用上级规则');render()}
 
   /* ---------- 删除 ---------- */
   function deleteImpact(rule){
@@ -2128,7 +2153,7 @@ const AP=(function(){
       <div style="font-weight:600;margin-bottom:8px;">确定删除「${esc(r.name)}」吗？</div>
       <div style="font-size:13px;color:var(--text-600);">删除后，以下部门将继续沿用上级规则（停用期间已在使用）：</div>
       <ul class="block-list">${Object.entries(g).map(([to,ds])=>`<li>${ds.map(esc).join('、')} → <b style="color:var(--text-900);">${esc(to)}</b></li>`).join('')}</ul>
-      <div style="font-size:13px;color:var(--text-600);margin-top:10px;">${r.pending?`有 <b style="color:var(--text-900);">${r.pending}</b> 张审批中的单据使用了这条规则，将按原流程继续审批，不受影响。`:'目前没有使用这条规则的审批中单据。'}</div>
+      <div style="font-size:13px;color:var(--text-600);margin-top:10px;">删除只影响<b style="color:var(--text-900);">新发起的审批订单</b>。${r.pending?`已发起的 <b style="color:var(--text-900);">${r.pending}</b> 张审批中订单，继续按原审批流程审批，不受影响。`:'目前没有使用这条规则的审批中订单。'}</div>
       <div style="font-size:13px;color:var(--text-600);margin-top:6px;">规则占用的部门将被释放，可被其他规则选择；历史审批单仍可查看当时使用的规则和流程。</div>
       <div style="font-size:13px;color:var(--danger);margin-top:6px;font-weight:600;">删除后不可恢复。</div></div></div>`,
       `<button class="btn btn-ghost" onclick="AP.closeModal()">取消</button><button class="btn btn-danger" onclick="AP.confirmDel(${r.id})">确认删除</button>`,520);
@@ -2190,7 +2215,7 @@ const AP=(function(){
       <div class="ap-choice-grid">${Object.entries(BASIS).map(([k,v])=>`<button class="ap-choice on" style="cursor:default;"><div class="t"><span class="ap-radio"></span>${v.t}</div><div class="d">${v.d}</div><div class="e">${v.e}</div></button>`).join('')}</div>
     </div></div>
     <div class="ap-field"><div class="lb">适用部门<span class="req">*</span></div><div>
-      ${d.isDefault?'<div class="ap-note" style="max-width:640px;">默认规则固定适用于最顶层部门，作为所有部门的兜底，不能修改。</div>':''}
+      ${d.isDefault?'<div class="ap-note" style="max-width:640px;">默认规则在开户时自动生成，固定适用于企业根节点，作为所有部门的兜底；适用部门不能修改，审批流程可以修改，规则不能停用或删除。</div>':''}
       <div class="ap-dsplit"><div class="ap-dbox">${treeTool(d)}<div class="ap-dtree">${deptRows(d)}</div></div>${coverSummary(d)}</div>
 
     </div></div>`;
@@ -2270,17 +2295,24 @@ const AP=(function(){
   function step2HTML(){
     return `<div class="ap-note">从上往下依次审批。插入「条件分支」可让不同订单走不同路径：分支从左到右判断，满足即走该分支；最右侧「其他情况」处理剩下的订单。分支里不放审批节点，即无需审批。</div>${legend()}${flowHTML(wiz.draft.steps,false)}`;
   }
-  function legend(){return `<div class="ap-legend"><span><i style="background:#fff;border:1.5px solid #9AA3B5"></i>审批节点（多人时任一人审批即可）</span><span><i style="background:#F1ECF8;border:1.5px solid #8B6FB8"></i>条件分支</span><span><i style="background:#E3F1E6;border:1.5px solid #3E8A57"></i>无需审批</span><span>部门负责人未设置或为下单人本人时，该级自动跳过</span></div>`}
+  function legend(){return `<div class="ap-legend"><span><i style="background:#fff;border:1.5px solid #9AA3B5"></i>审批节点（多人时任一人审批即可）</span><span><i style="background:#F1ECF8;border:1.5px solid #8B6FB8"></i>条件分支</span><span><i style="background:#E3F1E6;border:1.5px solid #3E8A57"></i>无需审批</span><span>对应企业/部门没有管理员，或审批人是下单人本人时，该级自动跳过；超级管理员开户即有，一定能取到人</span></div>`}
   function toStep(n){
     wiz.err='';
     if(n===2){const d=wiz.draft;if(!d.name.trim()){wiz.err='请填写规则名称';return renderWizard()}if(RULES.some(r=>r.id!==wiz.editId&&r.name===d.name.trim())){wiz.err='已有同名规则';return renderWizard()}if(!d.depts.length){wiz.err='请至少选择一个适用部门';return renderWizard()}}
     wiz.step=n;renderWizard();
   }
-  function saveRule(){
+  function saveRule(force){
+    if(force===true)closeModal();
     let bad='';
     walk(wiz.draft.steps,s=>{if(s.t==='branch')s.cases.forEach(c=>{if(!c.other&&!c.conds.length)bad='有分支未设置条件，请补充或删除该分支';c.conds.forEach(x=>{if(x.op==='介于'&&x.v[0]>=x.v[1])bad='金额区间无效，最小值需小于最大值'})})});
     if(!bad)walk(wiz.draft.steps,s=>{if(s.t==='node'&&s.src==='member'&&!s.members.length)bad='有「指定成员」节点没有选择成员'});
     if(bad){wiz.err=bad;return renderWizard()}
+    let hasNode=false;walk(wiz.draft.steps,s=>{if(s.t==='node')hasNode=true});
+    if(!hasNode&&force!==true){
+      modal('确认保存',`<div class="del-warn"><div class="del-warn-icon">${ICON.warn}</div><div><div style="font-weight:600;margin-bottom:6px;">当前流程没有任何审批节点</div><div style="font-size:13px;color:var(--text-600);">保存后，该规则适用部门的所有订单都将无需审批，直接通过。确认保存？</div></div></div>`,
+        `<button class="btn btn-ghost" onclick="AP.closeModal()">返回修改</button><button class="btn btn-primary" onclick="AP.saveRule(true)">确认保存</button>`,480);
+      return;
+    }
     const changedBasis=basis!==wiz.basis;basis=wiz.basis;
     const d=wiz.draft;d.name=d.name.trim();d.updated=today();
     if(wiz.editId){RULES[RULES.findIndex(r=>r.id===wiz.editId)]=d;log('编辑',`审批规则「${d.name}」`,'修改生效范围或审批流程，生成新版本')}
@@ -2309,7 +2341,7 @@ const AP=(function(){
     const names=s.members.map(k=>`<span class="ap-mchip">${esc(staff[k]?staff[k].name:'已删除账号')}</span>`).join('');
     if(ro)return `<div>${esc(nodeLabel(s))}</div>${s.src==='member'?`<div>${names}</div>`:''}`;
     return `<select class="ap-sel" aria-label="审批人类型" onchange="AP.setSrc('${s.id}',this.value)">${opts(SRC,s.src)}</select>
-      ${s.src==='up'?`<div style="margin-top:8px;display:flex;gap:6px;align-items:center;font-size:12.5px;">向上 <select class="ap-sel inline" aria-label="向上级数" onchange="AP.setNodeVal('${s.id}','up',+this.value)">${opts([1,2,3,4,5].map(n=>[n,n+' 级']),s.up)}</select> 的部门负责人</div><div class="ap-warn-txt">如果企业组织没有这一层级，该节点自动跳过</div>`:''}
+      ${s.src==='up'?`<div style="margin-top:8px;display:flex;gap:6px;align-items:center;font-size:12.5px;">向上 <select class="ap-sel inline" aria-label="向上级数" onchange="AP.setNodeVal('${s.id}','up',+this.value)">${opts([1,2,3,4,5].map(n=>[n,n+' 级']),s.up)}</select> 的企业/部门管理员</div><div class="ap-warn-txt">如果企业组织没有这一层级，该节点自动跳过</div>`:''}
       <div class="ap-small">${SRC_HINT[s.src]}</div>
       ${s.src==='member'?`<div>${names||'<span class="ap-err" style="font-size:12px;">请选择审批成员</span>'}</div><button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="AP.openPicker('${s.id}')">${s.members.length?`修改成员（${s.members.length} 人）`:'选择成员'}</button>`:''}`;
   }
@@ -2370,7 +2402,7 @@ const AP=(function(){
           <div class="ap-pk-search"><input id="apPkq" placeholder="搜索姓名或手机号" value="${esc(pk.q)}" oninput="AP.pkSearch(this.value)"></div>
           <div class="ap-small" style="padding:8px 14px 4px;margin:0;">${pk.dept?`${esc(dName(pk.dept))}及下级组织中的`:''}管理类账号（超级管理员、车队经理、财务专员），仅管理类账号可以审批</div>
           <div class="ap-pk-list">${list.length?list.map(k=>{const s=staff[k],on=pk.sel.includes(k),dp=staffDept(k);
-            return `<label><input type="checkbox" ${on?'checked':''} onchange="AP.pkToggle('${k}',this.checked)"><span>${esc(s.name)} <span class="meta">${dp?esc(nodePath(dp)):''} · <span class="mono">${esc(s.phone)}</span></span></span><span class="pill ${s.role==='超级管理员'?'red':'gray'}">${esc(s.role)}</span></label>`}).join(''):'<div class="empty-note">该组织下没有可选的管理类账号</div>'}</div>
+            return `<label><input type="checkbox" ${on?'checked':''} onchange="AP.pkToggle('${k}',this.checked)"><span>${esc(s.name)}${staffDept(k)==='n1'?' <span class="ap-grp">集团成员</span>':''} <span class="meta">${dp?esc(nodePath(dp)):''} · <span class="mono">${esc(s.phone)}</span></span></span><span class="pill ${s.role==='超级管理员'?'red':'gray'}">${esc(s.role)}</span></label>`}).join(''):'<div class="empty-note">该组织下没有可选的管理类账号</div>'}</div>
         </div>
         <div class="ap-pk-sel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:13px;">已选 ${pk.sel.length} 人</b>${pk.sel.length?'<button class="ap-link" onclick="AP.pkClear()">清空</button>':''}</div>
           ${pk.sel.map(k=>`<div class="it"><span>${esc(staff[k].name)}<div class="ap-sub-note">${esc(dName(staffDept(k)))}</div></span><button class="ap-link danger" onclick="AP.pkToggle('${k}',false)">移除</button></div>`).join('')||'<div class="ap-small">从左侧勾选成员</div>'}
@@ -2396,7 +2428,7 @@ const AP=(function(){
   function closeModal(){const host=$('apModal');if(host){host.classList.remove('open');host.innerHTML=''}}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('apModal')&&$('apModal').classList.contains('open'))$('apModal')._onClose()});
 
-  return {pkSetDept,closeTip,treeSearch,treeOnly,treeAll,treeToggle,sumAll,render,go,startWizard,toggleRule,delRule,confirmDel,closeModal,toStep,saveRule,toggleDept,
+  return {confirmDisable,pkSetDept,closeTip,treeSearch,treeOnly,treeAll,treeToggle,sumAll,render,go,startWizard,toggleRule,delRule,confirmDel,closeModal,toStep,saveRule,toggleDept,
     addNode,addBranch,delStep,mvStep,addCase,delCase,mvCase,addCond,delCond,setCond,setOp,setRange,setNodeVal,setSrc,
     openPicker,pkSearch,pkToggle,pkClear,pkConfirm,closePicker,toast,
     get wiz(){return wiz}, _rules:()=>RULES};
