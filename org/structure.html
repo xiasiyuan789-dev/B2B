@@ -541,6 +541,56 @@ tr.staff-adm td:first-child{font-weight:600;}
 .role-adm svg{width:12px;height:12px;}
 .role-emp{color:var(--text-600);font-size:12.5px;}
 
+/* 条件组：组内且、组间或 */
+.ap-cg{margin-top:8px;border:1px dashed #C9B8E3;border-radius:8px;padding:6px 8px 8px;background:#FDFCFF;}
+.ap-cg.ro{border-style:solid;padding:4px 8px 6px;}
+.ap-cg-h{display:flex;align-items:center;font-size:11.5px;font-weight:700;color:#5B3E86;}
+.ap-cg .ap-cond{margin-top:5px;}
+.ap-and{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;padding:0 5px;border-radius:4px;background:#6B4CA0;color:#fff;font-size:11px;font-weight:700;margin-right:2px;}
+.ap-or{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:700;color:#8B6FB8;}
+.ap-or::before,.ap-or::after{content:'';flex:1;height:1px;background:#D9CFEA;}
+.ap-or span{border:1px solid #8B6FB8;background:#fff;border-radius:10px;padding:0 9px;line-height:18px;}
+.ap-shadow{display:flex;gap:6px;margin-top:8px;padding:7px 9px;border-radius:7px;background:var(--warning-light);border:1px solid #F1D9AE;color:#8A5A0B;font-size:12px;line-height:1.55;}
+.ap-shadow svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;}
+.ap-case.shadowed{border-color:#E8C27A;}
+.ap-cond .ap-mopt{display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;margin-right:4px;}
+.ap-cond .ap-mopt input{width:auto;padding:0;accent-color:#8B6FB8;}
+.ap-cnote{flex-basis:100%;font-size:11.5px;color:var(--text-400);}
+.ap-cnote.err{color:var(--danger);}
+.ap-addgrp{margin-top:8px;border:1px dashed #8B6FB8;background:#fff;color:#5B3E86;border-radius:14px;font-size:12px;font-weight:600;padding:3px 11px;}
+.ap-addgrp:hover{background:#F1ECF8;}
+.ap-prio{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9px;background:#6B4CA0;color:#fff;font-size:11px;font-weight:700;margin-left:6px;}
+.ap-prio.last{background:#9AA3B5;}
+.ap-order{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 12px 0;padding:7px 10px;border-radius:8px;background:#F1ECF8;color:#5B3E86;font-size:12px;line-height:1.6;}
+.ap-order b{font-weight:700;}
+.ap-order svg{width:14px;height:14px;flex-shrink:0;}
+.ap-next{align-self:flex-start;margin-top:42px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#8B6FB8;font-size:11px;font-weight:700;width:44px;text-align:center;line-height:1.3;}
+.ap-next svg{width:26px;height:14px;}
+.ap-cases{gap:0!important;}
+.ap-sim-note{margin-top:4px;color:#8A5A0B;}
+.ap-sim{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #D9CFEA;background:#FBF9FE;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:12.5px;color:var(--text-900);}
+.ap-sim .t{font-weight:700;color:#5B3E86;}
+.ap-sim input,.ap-sim select{padding:5px 9px;border-radius:7px;border:1px solid #D9CFEA;font-size:12.5px;background:#fff;outline:none;}
+.ap-sim input{width:110px;}
+.ap-sim input:focus,.ap-sim select:focus{border-color:#8B6FB8;}
+.ap-sim .res{flex-basis:100%;font-size:12.5px;color:var(--text-600);}
+.ap-sim .res b{color:#2E6B41;}
+.ap-case.hit{outline:2px solid #3E8A57;outline-offset:1px;}
+.ap-case.skip{outline:2px dashed #D98212;outline-offset:1px;}
+.ap-case.miss{opacity:.45;}
+.ap-hitline{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;border-radius:5px;padding:2px 8px;}
+.hit .ap-hitline{background:#E3F1E6;color:#2E6B41;}
+.skip .ap-hitline{background:var(--warning-light);color:#8A5A0B;}
+.miss .ap-hitline{background:#EEF0F4;color:var(--text-600);}
+.ap-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1.3px solid #9AA3B5;color:#5A6478;font-size:10.5px;font-weight:700;font-style:normal;cursor:help;flex:none;vertical-align:-3px;margin-left:4px;}
+.ap-tip:hover{border-color:#5A6478;color:var(--text-900);}
+.ap-tip:hover::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:240px;background:#141824;color:#fff;font-size:12px;font-weight:400;line-height:1.6;padding:8px 10px;border-radius:7px;z-index:50;white-space:normal;text-align:left;}
+.ap-node{overflow:visible!important;}
+.ap-node .hd{border-radius:10px 10px 0 0;}
+.ap-selrow{display:flex;align-items:center;gap:6px;}
+.ap-ico{width:22px;height:22px;border:none;background:none;border-radius:5px;color:#9AA3B5;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;}
+.ap-ico:hover{background:var(--danger-light);color:var(--danger);}
+.ap-ico svg{width:14px;height:14px;}
 .ap-grp{font-size:10.5px;color:#5B3E86;background:#F1ECF8;border:1px solid #D9CFEA;border-radius:4px;padding:0 5px;margin-left:4px;}
 </style>
 </head>
@@ -2060,18 +2110,21 @@ const AP=(function(){
 
   let uid=1;const nid=()=>'ap'+(uid++);
   const N=(src,extra)=>({id:nid(),t:'node',src,members:[],up:1,...(extra||{})});
-  const C=(conds,steps)=>({id:nid(),conds,steps});
-  const O=steps=>({id:nid(),other:true,conds:[],steps});
+  const C=(groups,steps)=>({id:nid(),groups,steps}); /* groups：组间为「或」，组内条件为「且」 */
+  const O=steps=>({id:nid(),other:true,groups:[],steps});
   const B=cases=>({id:nid(),t:'branch',cases});
 
   let basis='vehicle';
   let RULES=[
     {id:1,name:'默认审批规则',isDefault:true,enabled:true,pending:5,depts:['n1'],updated:'2026-11-12',steps:[N('super')]},
     {id:2,name:'华南大额加财务审核',enabled:true,pending:3,depts:['n7'],updated:'2026-11-15',steps:[
-      N('dept'),B([C([{f:'amount',op:'>',v:10000}],[N('up',{up:1}),N('member',{members:['s12']})]),O([N('up',{up:1})])])]}
+      N('dept'),B([C([[{f:'amount',op:'>',v:10000}]],[N('up',{up:1}),N('member',{members:['s12']})]),O([N('up',{up:1})])])]},
+    {id:3,name:'华东大额或到店加财务审批',enabled:true,pending:1,depts:['n2'],updated:'2026-12-07',steps:[
+      N('dept'),B([C([[{f:'amount',op:'>',v:5000}],[{f:'mode',v:['store']}]],[N('member',{members:['s2']})]),O([])])]}
   ];
-  let nextId=3, DELETED=[];
+  let nextId=4, DELETED=[];
   let page='list', viewId=null, wiz=null, pk=null, tipClosed=false;
+  let sim={amount:'',mode:'online'}; /* 命中预览 */
 
   /* ---------- 工具 ---------- */
   const $=id=>document.getElementById(id);
@@ -2087,7 +2140,61 @@ const AP=(function(){
     close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
     warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>'};
 
-  function condText(c){if(c.f==='mode')return `下单方式为${MODES[c.v]}`;return c.op==='介于'?`金额 ${fmt(c.v[0])}～${fmt(c.v[1])} 元`:`金额 ${c.op} ${fmt(c.v)} 元`}
+  function condText(c){if(c.f==='mode')return `下单方式为${c.v.map(k=>MODES[k]).join('或')}`;return c.op==='介于'?`金额 ${fmt(c.v[0])}～${fmt(c.v[1])} 元`:`金额 ${c.op} ${fmt(c.v)} 元`}
+  /* 条件组 → 区域：金额区间 + 下单方式集合（无某类条件即不限） */
+  function region(g){
+    const r={lo:0,loC:true,hi:Infinity,hiC:false,modes:Object.keys(MODES)};
+    g.forEach(x=>{
+      if(x.f==='mode')r.modes=x.v.slice();
+      else if(x.op==='>'){r.lo=+x.v;r.loC=false}
+      else if(x.op==='≥'){r.lo=+x.v;r.loC=true}
+      else if(x.op==='<'){r.hi=+x.v;r.hiC=false}
+      else if(x.op==='≤'){r.hi=+x.v;r.hiC=true}
+      else if(x.op==='介于'){r.lo=+x.v[0];r.loC=true;r.hi=+x.v[1];r.hiC=true}
+    });return r;
+  }
+  function within(a,b){ /* a 是否被 b 完全包含 */
+    const loOk=b.lo<a.lo||(b.lo===a.lo&&(b.loC||!a.loC));
+    const hiOk=b.hi>a.hi||(b.hi===a.hi&&(b.hiC||!a.hiC));
+    return loOk&&hiOk&&a.modes.every(m=>b.modes.includes(m));
+  }
+  function shadowOf(b,ci){
+    const c=b.cases[ci];
+    if(c.other||!c.groups.length||c.groups.some(g=>!g.length))return null;
+    let by=null;
+    const all=c.groups.every(g=>{const a=region(g);for(let j=0;j<ci;j++){const e=b.cases[j];if(e.other||e.groups.some(x=>!x.length))continue;if(e.groups.some(x=>within(a,region(x)))){if(by===null)by=j;return true}}return false});
+    return all?by:null;
+  }
+  function condOk(x,o){
+    if(x.f==='mode')return x.v.includes(o.mode);
+    const a=o.amount,v=x.v;
+    return x.op==='>'?a>v:x.op==='≥'?a>=v:x.op==='<'?a<v:x.op==='≤'?a<=v:(a>=v[0]&&a<=v[1]);
+  }
+  const caseOk=(c,o)=>c.other||(c.groups.length>0&&c.groups.some(g=>g.length&&g.every(x=>condOk(x,o))));
+  const hitIdx=(b,o)=>b.cases.findIndex(c=>caseOk(c,o));
+  const simOn=()=>sim.amount!==''&&!isNaN(+sim.amount);
+  const simOrder=()=>({amount:+sim.amount,mode:sim.mode});
+  function route(steps,o,out,notes){
+    steps.forEach(s=>{
+      if(s.t==='node'){out.push(esc(nodeLabel(s))+(s.src==='member'&&s.members.length?`（${s.members.map(k=>staff[k]?esc(staff[k].name):'').join('、')}）`:''));return}
+      const i=hitIdx(s,o),hc=s.cases[i];
+      const sat=s.cases.map((c,j)=>!c.other&&caseOk(c,o)?j:-1).filter(j=>j>=0);
+      out.push(`<b>${hc.other?'其他情况':'分支 '+(i+1)}</b>${hc.steps.length?'':'（无需审批）'}`);
+      if(sat.length>1)notes.push(`同时满足${sat.map(j=>'分支 '+(j+1)).join('、')}，按优先级只走分支 ${i+1}`);
+      route(hc.steps,o,out,notes);
+    });return out;
+  }
+  function simResult(steps){
+    if(!simOn())return '<span style="color:var(--text-400);">输入订单金额后显示审批路径</span>';
+    const notes=[],r=route(steps,simOrder(),[],notes);
+    const hasNode=steps.length&&JSON.stringify(steps).includes('"t":"node"')&&r.some(x=>!x.startsWith('<b>'));
+    return `审批路径：订单提交 → ${r.join(' → ')} → ${hasNode?'审批结束':'<b>无需审批，直接通过</b>'}${notes.map(n=>`<div class="ap-sim-note">${n}</div>`).join('')}`;
+  }
+  const simSteps=()=>page==='wizard'?wiz.draft.steps:RULES.find(x=>x.id===viewId).steps;
+  function simHTML(steps){
+    return `<div class="ap-sim"><span class="t">订单审批预览</span>订单金额<input type="number" min="0" placeholder="如 12000" value="${esc(sim.amount)}" oninput="AP.simSet('amount',this.value)">元　下单方式<select onchange="AP.simSet('mode',this.value)">${opts(Object.entries(MODES),sim.mode)}</select><div class="res" id="apSimRes">${simResult(steps)}</div></div>`;
+  }
+  function simSet(k,v){sim[k]=v;const el=$('apSimRes');if(el)el.innerHTML=simResult(simSteps())}
   function walk(steps,fn){steps.forEach(s=>{fn(s,steps);if(s.t==='branch')s.cases.forEach(c=>walk(c.steps,fn))})}
   function usedBy(deptId,exceptId){return RULES.find(r=>r.id!==exceptId&&r.depts.includes(deptId))}
   function nodeLabel(s){return s.src==='up'?`车辆所属上 ${s.up} 级企业/部门的管理员`:srcName(s.src)}
@@ -2176,7 +2283,7 @@ const AP=(function(){
     </div>
     <div class="card">
       <div class="card-title"><h3>审批流程</h3><button class="btn btn-ghost btn-sm" onclick="AP.startWizard(${r.id},2)">${ICON.edit}编辑</button></div>
-      <div class="card-pad">${legend()}${flowHTML(r.steps,true)}</div>
+      <div class="card-pad">${legend()}${flowHTML(r.steps,true)}${simHTML(r.steps)}</div>
     </div>`;
   }
 
@@ -2293,9 +2400,9 @@ const AP=(function(){
     renderWizard();
   }
   function step2HTML(){
-    return `<div class="ap-note">从上往下依次审批。插入「条件分支」可让不同订单走不同路径：分支从左到右判断，满足即走该分支；最右侧「其他情况」处理剩下的订单。分支里不放审批节点，即无需审批。</div>${legend()}${flowHTML(wiz.draft.steps,false)}`;
+    return `${legend()}${flowHTML(wiz.draft.steps,false)}${simHTML(wiz.draft.steps)}`;
   }
-  function legend(){return `<div class="ap-legend"><span><i style="background:#fff;border:1.5px solid #9AA3B5"></i>审批节点（多人时任一人审批即可）</span><span><i style="background:#F1ECF8;border:1.5px solid #8B6FB8"></i>条件分支</span><span><i style="background:#E3F1E6;border:1.5px solid #3E8A57"></i>无需审批</span><span>对应企业/部门没有管理员，或审批人是下单人本人时，该级自动跳过；超级管理员开户即有，一定能取到人</span></div>`}
+  function legend(){return `<div class="ap-legend"><span><i style="background:#fff;border:1.5px solid #9AA3B5"></i>审批节点<span class="ap-tip" data-tip="多人时任一人审批即可。对应企业/部门没有管理员，或审批人是下单人本人时，该级自动跳过；超级管理员开户即有，一定能取到人">i</span></span><span><i style="background:#F1ECF8;border:1.5px solid #8B6FB8"></i>条件分支</span><span><i style="background:#E3F1E6;border:1.5px solid #3E8A57"></i>无需审批</span></div>`}
   function toStep(n){
     wiz.err='';
     if(n===2){const d=wiz.draft;if(!d.name.trim()){wiz.err='请填写规则名称';return renderWizard()}if(RULES.some(r=>r.id!==wiz.editId&&r.name===d.name.trim())){wiz.err='已有同名规则';return renderWizard()}if(!d.depts.length){wiz.err='请至少选择一个适用部门';return renderWizard()}}
@@ -2304,8 +2411,9 @@ const AP=(function(){
   function saveRule(force){
     if(force===true)closeModal();
     let bad='';
-    walk(wiz.draft.steps,s=>{if(s.t==='branch')s.cases.forEach(c=>{if(!c.other&&!c.conds.length)bad='有分支未设置条件，请补充或删除该分支';c.conds.forEach(x=>{if(x.op==='介于'&&x.v[0]>=x.v[1])bad='金额区间无效，最小值需小于最大值'})})});
+    walk(wiz.draft.steps,s=>{if(s.t==='branch')s.cases.forEach(c=>{if(c.other)return;if(!c.groups.length||c.groups.some(g=>!g.length))bad='有分支或条件组未设置条件，请补充或删除';c.groups.forEach(g=>g.forEach(x=>{if(x.op==='介于'&&x.v[0]>=x.v[1])bad='金额区间无效，最小值需小于最大值';if(x.f==='mode'&&!x.v.length)bad='有下单方式条件未选择任何方式'}))})});
     if(!bad)walk(wiz.draft.steps,s=>{if(s.t==='node'&&s.src==='member'&&!s.members.length)bad='有「指定成员」节点没有选择成员'});
+    if(!bad)walk(wiz.draft.steps,s=>{if(s.t==='branch')s.cases.forEach((c,ci)=>{const j=shadowOf(s,ci);if(j!==null&&!bad)bad=`「分支 ${ci+1}」永远不会命中（被「分支 ${j+1}」覆盖），请调整条件或顺序`})});
     if(bad){wiz.err=bad;return renderWizard()}
     let hasNode=false;walk(wiz.draft.steps,s=>{if(s.t==='node')hasNode=true});
     if(!hasNode&&force!==true){
@@ -2331,7 +2439,8 @@ const AP=(function(){
         h+=`<div class="ap-node"><div class="hd"><b>审批节点</b>${ro?'':`<button class="ap-link" ${i===0?'disabled':''} onclick="AP.mvStep('${s.id}',-1)">上移</button><button class="ap-link" ${i===steps.length-1?'disabled':''} onclick="AP.mvStep('${s.id}',1)">下移</button><button class="ap-link danger" onclick="AP.delStep('${s.id}')">删除</button>`}</div><div class="bd">${nodeBody(s,ro)}</div></div>`;
       }else{
         h+=`<div class="ap-branch"><div class="hd">条件分支<span style="flex:1"></span>${ro?'':`<button class="btn btn-ghost btn-sm" onclick="AP.addCase('${s.id}')">+ 添加分支</button><button class="ap-link danger" onclick="AP.delStep('${s.id}')">删除整个条件分支</button>`}</div>
-          <div class="ap-cases">${s.cases.map((c,ci)=>caseHTML(s,c,ci,depth,ro)).join('')}</div></div>`;
+          <div class="ap-order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span><b>从左到右判断，命中即停</b><span class="ap-tip" data-tip="订单同时满足多个分支时，只走最左侧满足条件的分支，不再往右判断。${ro?'':'可通过「左移 / 右移」调整顺序。'}">i</span></span></div>
+          <div class="ap-cases">${s.cases.map((c,ci)=>caseHTML(s,c,ci,depth,ro)).join(`<div class="ap-next"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h22M18 2l5 5-5 5"/></svg>否</div>`)}</div></div>`;
       }
     });
     if(!ro)h+=`<span class="ap-vline"></span><div class="ap-adder"><button onclick="AP.addNode('${key}')">+ 添加审批节点</button><button class="br" ${depth>2?'disabled title="最多嵌套两层条件分支"':''} onclick="AP.addBranch('${key}')">+ 添加条件分支</button></div>`;
@@ -2340,28 +2449,37 @@ const AP=(function(){
   function nodeBody(s,ro){
     const names=s.members.map(k=>`<span class="ap-mchip">${esc(staff[k]?staff[k].name:'已删除账号')}</span>`).join('');
     if(ro)return `<div>${esc(nodeLabel(s))}</div>${s.src==='member'?`<div>${names}</div>`:''}`;
-    return `<select class="ap-sel" aria-label="审批人类型" onchange="AP.setSrc('${s.id}',this.value)">${opts(SRC,s.src)}</select>
-      ${s.src==='up'?`<div style="margin-top:8px;display:flex;gap:6px;align-items:center;font-size:12.5px;">向上 <select class="ap-sel inline" aria-label="向上级数" onchange="AP.setNodeVal('${s.id}','up',+this.value)">${opts([1,2,3,4,5].map(n=>[n,n+' 级']),s.up)}</select> 的企业/部门管理员</div><div class="ap-warn-txt">如果企业组织没有这一层级，该节点自动跳过</div>`:''}
-      <div class="ap-small">${SRC_HINT[s.src]}</div>
+    const tip=SRC_HINT[s.src]+(s.src==='up'?'。如果企业组织没有这一层级，该节点自动跳过':'');
+    return `<div class="ap-selrow"><select class="ap-sel" aria-label="审批人类型" onchange="AP.setSrc('${s.id}',this.value)">${opts(SRC,s.src)}</select><span class="ap-tip" data-tip="${esc(tip)}">i</span></div>
+      ${s.src==='up'?`<div style="margin-top:8px;display:flex;gap:6px;align-items:center;font-size:12.5px;">向上 <select class="ap-sel inline" aria-label="向上级数" onchange="AP.setNodeVal('${s.id}','up',+this.value)">${opts([1,2,3,4,5].map(n=>[n,n+' 级']),s.up)}</select> 的企业/部门管理员</div>`:''}
       ${s.src==='member'?`<div>${names||'<span class="ap-err" style="font-size:12px;">请选择审批成员</span>'}</div><button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="AP.openPicker('${s.id}')">${s.members.length?`修改成员（${s.members.length} 人）`:'选择成员'}</button>`:''}`;
   }
   function caseHTML(b,c,ci,depth,ro){
     const last=b.cases.length-2;let cond;
     if(c.other)cond='<div class="ap-cond" style="color:var(--text-600);">以上分支都不满足时</div>';
-    else if(ro)cond=c.conds.map(x=>`<div class="ap-cond">${esc(condText(x))}</div>`).join('');
+    else if(ro)cond=c.groups.map((g,gi)=>(gi?'<div class="ap-or"><span>或</span></div>':'')+`<div class="${c.groups.length>1?'ap-cg ro':''}">${c.groups.length>1?`<div class="ap-cg-h">条件组 ${gi+1}</div>`:''}${g.map((x,xi)=>`<div class="ap-cond">${xi?'<span class="ap-and">且</span>':''}${esc(condText(x))}</div>`).join('')}</div>`).join('');
     else{
-      const hasA=c.conds.some(x=>x.f==='amount'),hasM=c.conds.some(x=>x.f==='mode');
-      cond=c.conds.map((x,xi)=>{
-        const pre=xi?'<span style="color:var(--text-400)">且</span>':'';
-        if(x.f==='mode')return `<div class="ap-cond">${pre}下单方式<select aria-label="下单方式" onchange="AP.setCond('${c.id}',${xi},'v',this.value)">${opts(Object.entries(MODES),x.v)}</select><button class="ap-link danger" onclick="AP.delCond('${c.id}',${xi})">移除</button></div>`;
-        const v=x.op==='介于'?`<input type="number" min="0" aria-label="最小金额" value="${x.v[0]}" onchange="AP.setRange('${c.id}',${xi},0,this.value)">～<input type="number" min="0" aria-label="最大金额" value="${x.v[1]}" onchange="AP.setRange('${c.id}',${xi},1,this.value)">`:`<input type="number" min="0" aria-label="金额" value="${x.v}" onchange="AP.setCond('${c.id}',${xi},'v',+this.value)">`;
-        return `<div class="ap-cond">${pre}金额<select aria-label="比较方式" onchange="AP.setOp('${c.id}',${xi},this.value)">${opts(['>','≥','<','≤','介于'].map(o=>[o,o]),x.op)}</select>${v}元<button class="ap-link danger" onclick="AP.delCond('${c.id}',${xi})">移除</button></div>`;
-      }).join('')+`<div class="ap-cond">${!hasA?`<button class="ap-link" onclick="AP.addCond('${c.id}','amount')">+ 金额条件</button>`:''}${!hasM?`<button class="ap-link" onclick="AP.addCond('${c.id}','mode')">+ 下单方式</button>`:''}</div>`
-        +(c.conds.length?'':'<div class="ap-cond ap-err" style="font-size:12px;">请先添加条件：金额或下单方式</div>');
+      cond=c.groups.map((g,gi)=>{
+        const hasA=g.some(x=>x.f==='amount'),hasM=g.some(x=>x.f==='mode');
+        const rows=g.map((x,xi)=>{
+          const pre=xi?'<span class="ap-and">且</span>':'';
+          const rm=`<button class="ap-ico" title="移除条件" aria-label="移除条件" onclick="AP.delCond('${c.id}',${gi},${xi})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>`;
+          if(x.f==='mode')return `<div class="ap-cond">${pre}下单方式为${Object.entries(MODES).map(([k,l])=>`<label class="ap-mopt"><input type="checkbox" ${x.v.includes(k)?'checked':''} onchange="AP.toggleMode('${c.id}',${gi},${xi},'${k}',this.checked)">${l}</label>`).join('')}${rm}${x.v.length?'':'<div class="ap-cnote err">请至少选择一种下单方式</div>'}</div>`;
+          const v=x.op==='介于'?`<input type="number" min="0" aria-label="最小金额" value="${x.v[0]}" onchange="AP.setRange('${c.id}',${gi},${xi},0,this.value)">～<input type="number" min="0" aria-label="最大金额" value="${x.v[1]}" onchange="AP.setRange('${c.id}',${gi},${xi},1,this.value)">`:`<input type="number" min="0" aria-label="金额" value="${x.v}" onchange="AP.setCond('${c.id}',${gi},${xi},'v',+this.value)">`;
+          return `<div class="ap-cond">${pre}金额<select aria-label="比较方式" onchange="AP.setOp('${c.id}',${gi},${xi},this.value)">${opts(['>','≥','<','≤','介于'].map(o=>[o,o]),x.op)}</select>${v}元${rm}</div>`;
+        }).join('');
+        const head=`<div class="ap-cg-h">条件组 ${gi+1}<span style="flex:1"></span>${c.groups.length>1?`<button class="ap-ico" title="删除条件组" aria-label="删除条件组" onclick="AP.delGroup('${c.id}',${gi})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>`:''}</div>`;
+        const add=(!hasA||!hasM)?`<div class="ap-cond">${!hasA?`<button class="ap-link" onclick="AP.addCond('${c.id}',${gi},'amount')">+ 金额条件</button>`:''}${!hasM?`<button class="ap-link" onclick="AP.addCond('${c.id}',${gi},'mode')">+ 下单方式</button>`:''}</div>`:'';
+        const empty=g.length?'':'<div class="ap-cond ap-err" style="font-size:12px;">请添加条件：金额或下单方式</div>';
+        if(c.groups.length===1)return `<div style="margin-top:2px;">${rows}${add}${empty}</div>`;
+        return (gi?'<div class="ap-or"><span>或</span></div>':'')+`<div class="ap-cg">${head}${rows}${add}${empty}</div>`;
+      }).join('')+`<button class="ap-addgrp" onclick="AP.addGroup('${c.id}')">+ 添加条件组（或）</button>`;
     }
-    return `<div class="ap-case"><div class="ch"><div class="r1">${c.other?'其他情况':`分支 ${ci+1}`}<span style="flex:1"></span>
-      ${c.other||ro?'':`<button class="ap-link" ${ci===0?'disabled':''} onclick="AP.mvCase('${c.id}',-1)">左移</button><button class="ap-link" ${ci>=last?'disabled':''} onclick="AP.mvCase('${c.id}',1)">右移</button><button class="ap-link danger" onclick="AP.delCase('${c.id}')">删除</button>`}</div>${cond}</div>
-      <div class="cb">${c.steps.length?'':`<div class="ap-free"><b>✓ 无需审批</b><span>该分支的订单直接通过${ro?'':'；添加审批节点后取消'}</span></div>`}${stepsHTML(c.steps,c.id,depth+1,ro)}</div></div>`;
+    const sh=ro?null:shadowOf(b,ci);
+    const simCls='',simLine='';
+    return `<div class="ap-case ${sh!==null?'shadowed':''} ${simCls}"><div class="ch"><div class="r1">${c.other?'其他情况':`分支 ${ci+1}`}${c.other?'<span class="ap-prio last">最后判断</span>':`<span class="ap-prio">优先级 ${ci+1}</span>`}<span style="flex:1"></span>
+      ${c.other||ro?'':`<button class="ap-link" ${ci===0?'disabled':''} onclick="AP.mvCase('${c.id}',-1)">左移</button><button class="ap-link" ${ci>=last?'disabled':''} onclick="AP.mvCase('${c.id}',1)">右移</button><button class="ap-link danger" onclick="AP.delCase('${c.id}')">删除</button>`}</div>${cond}${simLine?`<div class="ap-hitline">${simLine}</div>`:''}${sh!==null?`<div class="ap-shadow">${ICON.warn}<span>该分支永远不会命中：满足条件的订单已被「分支 ${sh+1}」先匹配走了。请调整条件，或把本分支移到「分支 ${sh+1}」左侧。</span></div>`:''}</div>
+      <div class="cb">${c.steps.length?'':`<div class="ap-free"><b>✓ 无需审批</b></div>`}${stepsHTML(c.steps,c.id,depth+1,ro)}</div></div>`;
   }
 
   /* ---------- 流程图编辑操作（作用于向导草稿） ---------- */
@@ -2370,17 +2488,21 @@ const AP=(function(){
   function findCase(id){let r=null;walk(root(),s=>{if(s.t==='branch')s.cases.forEach((c,i)=>{if(c.id===id)r={b:s,i,c}})});return r}
   const arrOf=key=>key==='root'?root():findCase(key).c.steps;
   function addNode(key){const a=arrOf(key);const n=a.filter(s=>s.t==='node').length;a.push(n===0?N('dept'):N('up',{up:Math.min(n,5)}));renderWizard()}
-  function addBranch(key){arrOf(key).push(B([C([],[N('dept')]),O([])]));renderWizard()}
+  function addBranch(key){arrOf(key).push(B([C([[]],[N('dept')]),O([])]));renderWizard()}
   function delStep(id){const r=findStep(id);r.arr.splice(r.i,1);renderWizard()}
   function mvStep(id,d){const r=findStep(id),a=r.arr;[a[r.i],a[r.i+d]]=[a[r.i+d],a[r.i]];renderWizard()}
-  function addCase(bid){const b=findStep(bid).s;b.cases.splice(b.cases.length-1,0,C([],[]));renderWizard()}
+  function addCase(bid){const b=findStep(bid).s;b.cases.splice(b.cases.length-1,0,C([[]],[]));renderWizard()}
   function delCase(cid){const r=findCase(cid);if(r.b.cases.length<=2){toast('至少保留一个分支和「其他情况」，可删除整个条件分支');return}r.b.cases.splice(r.i,1);renderWizard()}
   function mvCase(cid,d){const r=findCase(cid),a=r.b.cases;[a[r.i],a[r.i+d]]=[a[r.i+d],a[r.i]];renderWizard()}
-  function addCond(cid,f){findCase(cid).c.conds.push(f==='amount'?{f,op:'>',v:5000}:{f,v:'store'});renderWizard()}
-  function delCond(cid,xi){findCase(cid).c.conds.splice(xi,1);renderWizard()}
-  function setCond(cid,xi,k,v){findCase(cid).c.conds[xi][k]=v}
-  function setOp(cid,xi,op){const x=findCase(cid).c.conds[xi],w=x.op;x.op=op;if(op==='介于'&&w!=='介于')x.v=[x.v,x.v+5000];else if(op!=='介于'&&w==='介于')x.v=x.v[0];renderWizard()}
-  function setRange(cid,xi,k,v){findCase(cid).c.conds[xi].v[k]=+v}
+  const grp=(cid,gi)=>findCase(cid).c.groups[gi];
+  function addGroup(cid){findCase(cid).c.groups.push([]);renderWizard()}
+  function delGroup(cid,gi){const c=findCase(cid).c;if(c.groups.length<=1)return;c.groups.splice(gi,1);renderWizard()}
+  function addCond(cid,gi,f){grp(cid,gi).push(f==='amount'?{f,op:'>',v:5000}:{f,v:['store']});renderWizard()}
+  function delCond(cid,gi,xi){grp(cid,gi).splice(xi,1);renderWizard()}
+  function setCond(cid,gi,xi,k,v){grp(cid,gi)[xi][k]=v}
+  function setOp(cid,gi,xi,op){const x=grp(cid,gi)[xi],w=x.op;x.op=op;if(op==='介于'&&w!=='介于')x.v=[x.v,x.v+5000];else if(op!=='介于'&&w==='介于')x.v=x.v[0];renderWizard()}
+  function setRange(cid,gi,xi,k,v){grp(cid,gi)[xi].v[k]=+v}
+  function toggleMode(cid,gi,xi,m,on){const v=grp(cid,gi)[xi].v,i=v.indexOf(m);if(on&&i<0)v.push(m);if(!on&&i>=0)v.splice(i,1);renderWizard()}
   function setNodeVal(id,k,v){findStep(id).s[k]=v;renderWizard()}
   function setSrc(id,v){const s=findStep(id).s;s.src=v;if(v!=='member')s.members=[];renderWizard();if(v==='member'&&!s.members.length)openPicker(id)}
 
@@ -2428,8 +2550,8 @@ const AP=(function(){
   function closeModal(){const host=$('apModal');if(host){host.classList.remove('open');host.innerHTML=''}}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('apModal')&&$('apModal').classList.contains('open'))$('apModal')._onClose()});
 
-  return {confirmDisable,pkSetDept,closeTip,treeSearch,treeOnly,treeAll,treeToggle,sumAll,render,go,startWizard,toggleRule,delRule,confirmDel,closeModal,toStep,saveRule,toggleDept,
-    addNode,addBranch,delStep,mvStep,addCase,delCase,mvCase,addCond,delCond,setCond,setOp,setRange,setNodeVal,setSrc,
+  return {simSet,confirmDisable,pkSetDept,closeTip,treeSearch,treeOnly,treeAll,treeToggle,sumAll,render,go,startWizard,toggleRule,delRule,confirmDel,closeModal,toStep,saveRule,toggleDept,
+    addNode,addBranch,delStep,mvStep,addCase,delCase,mvCase,addGroup,delGroup,toggleMode,addCond,delCond,setCond,setOp,setRange,setNodeVal,setSrc,
     openPicker,pkSearch,pkToggle,pkClear,pkConfirm,closePicker,toast,
     get wiz(){return wiz}, _rules:()=>RULES};
 })();
