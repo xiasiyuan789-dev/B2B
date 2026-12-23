@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业B2B价格管理 · 可点击原型 v17</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F3F2;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;color:#1F2329;font-size:14px}
+a{color:#2F7CF6;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+button{font-family:inherit;font-size:14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font-family:inherit;font-size:14px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 28px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13px;color:#5B6270}
+.demo{border:1px dashed #C4CAD3;border-radius:6px;padding:4px 10px;background:#fff}
+h1{font-size:24px;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+.btn.blue{background:#4A90F0;border-color:#4A90F0;color:#fff}
+.elist td{padding:16px 12px}.ops{text-align:center;white-space:nowrap}.ops .op{margin:0 10px;color:#2F6FE4}
+.sbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border:1px solid #E3E5E8;border-radius:10px;margin-bottom:14px;font-size:13px}
+.sb{padding:3px 10px;border-radius:12px;color:#8A919F;background:#F3F4F6}.sbs{width:14px;height:1px;background:#DADDE1}
+.sb.on{font-weight:600}.sb.on.none{background:#EEF0F3;color:#1F2329}.sb.on.pending{background:#FFF1E6;color:#B54708}.sb.on.active{background:#E3F4EA;color:#1E7B45}.sb.on.rejected{background:#FDECEA;color:#B42318}
+.card.inh{padding:0;border:2px solid #8E6BD8;overflow:hidden}.inh-h{display:flex;align-items:center;gap:8px;padding:12px 20px;background:#F4EFFD;border-bottom:1px solid #E2D6F7}
+.inh-tag{background:#6B2FB5;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600}
+.stlegend{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:8px;font-size:13px}.stlegend div{display:flex;gap:8px;align-items:center}.stlegend span:last-child{color:#5B6270}
+.rec th,.rec td{white-space:nowrap}.rec td.hint{white-space:normal;min-width:140px}
+.rops a{margin-right:12px;white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid #E3E5E8}.tabs a{padding:8px 16px;color:#5B6270!important;border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}.tabs a.on{color:#1F2329!important;border-bottom-color:#1F2329}.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#E5484D;color:#fff;font-size:12px;line-height:18px;text-align:center}
+.card{background:#fff;border:1px solid #E3E5E8;border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sp{justify-content:space-between}
+.btn{min-height:38px;padding:0 16px;border-radius:6px;border:1px solid #C9CDD4;background:#fff;color:#1F2329}
+.btn.pri{background:#1F2329;border-color:#1F2329;color:#fff}
+.btn.org{background:#E8590C;border-color:#E8590C;color:#fff}
+.btn.sm{min-height:30px;padding:0 10px;font-size:13px}
+.lk{border:none;background:none;color:#2F7CF6;padding:4px 6px;min-height:32px}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 12px;text-align:left;font-weight:500;font-size:13px;color:#5B6270;background:#F7F8F7;border-bottom:1px solid #E5E6EB}
+td{padding:11px 12px;border-bottom:1px solid #EEF0F3;vertical-align:middle}
+.tbl{background:#fff;border:1px solid #E3E5E8;border-radius:10px;overflow-x:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.g{background:#E3F4EA;color:#1E7B45}.o{background:#FFF1E6;color:#B54708}.r{background:#FDECEA;color:#B42318}.n{background:#EEF0F3;color:#4B5260}.b{background:#E8EEFC;color:#1A3E9E}.p{background:#F1E8FC;color:#6B2FB5}
+.lbl{font-size:12px;color:#5B6270;margin-bottom:4px}
+.grid{display:grid;gap:12px 20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ip{min-height:36px;padding:0 10px;border:1px solid #C9CDD4;border-radius:6px;background:#fff}
+.hint{font-size:12px;color:#5B6270}
+.warn{padding:10px 14px;border-radius:8px;font-size:13px;line-height:20px}
+.warn.o{border:1px solid #F5C9A0}.warn.r{border:1px solid #F1A9A0}.warn.b{border:1px solid #BFD0F5}.warn.g{border:1px solid #9FD3B2}
+.err{color:#B42318;font-size:12px;margin-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st{padding:6px 12px;border-radius:6px;font-size:12px}
+.st.done{background:#E3F4EA;color:#1E7B45}.st.now{background:#FFF1E6;color:#B54708;outline:2px solid #F07A1F}.st.todo{background:#F3F4F6;color:#5B6270}
+.mask{position:fixed;inset:0;background:rgba(15,20,30,.5);display:flex;justify-content:center;align-items:flex-start;padding:30px 16px 80px;overflow-y:auto;z-index:10}
+.dlg{width:880px;max-width:100%;background:#F2F3F2;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}
+.dlg.sm{width:640px;background:#fff}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#fff;border-bottom:1px solid #E5E6EB}
+.dh b{font-size:18px}
+.db{padding:14px;display:flex;flex-direction:column;gap:12px}
+.df{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:#fff;border-top:1px solid #E5E6EB}
+.sec{background:#fff;border:1px solid #E3E5E8;border-radius:10px;padding:16px 18px}
+.sec h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1F2329;color:#fff;font-size:12px;align-items:center;justify-content:center}
+.opt{border:1px solid #C9CDD4;border-radius:8px;padding:8px 14px;background:#fff;min-height:40px}
+.opt.on{border:2px solid #1F2329;font-weight:700;background:#F4F6F8}
+.tier{border:1px solid #DADDE1;border-radius:8px;padding:8px 12px;background:#fff;text-align:left;min-width:120px}
+.tier.on{border:2px solid #1F2329;background:#F4F6F8}
+.tier.spc.on{border-color:#E8590C;background:#FFF8F1}
+.line{border:1px solid #E3E5E8;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.demo-box{margin-top:12px;padding:10px 12px;border:1px dashed #C4CAD3;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.child td:first-child{padding-left:34px;color:#3A404A}
+.tabs{display:flex;gap:4px;padding:4px;background:#E5E8E6;border-radius:8px;margin-bottom:12px}
+.tab{flex:1;min-height:38px;border:none;border-radius:6px;background:transparent;color:#3A404A}
+.tab.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.note{display:flex;gap:10px;padding:10px 14px;border-radius:8px;background:#F4F6FA;border-left:3px solid #1A3E9E;font-size:13px;line-height:20px;color:#3A404A;margin-bottom:12px}
+.note b{color:#1A3E9E;white-space:nowrap}
+.lrow{display:flex;align-items:center;gap:14px;padding:10px 14px;border:1px solid #E3E5E8;border-radius:8px;margin-bottom:8px;background:#fff}
+.lrow.sp{background:#FFFAF4;border-color:#F3D9BF}
+.lrow .ln{width:84px;flex:none}.lrow .lb{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1}
+.tc{display:flex;align-items:center;gap:8px;border:1px solid #DADDE1;border-radius:6px;padding:6px 10px;background:#fff;text-align:left;min-width:0;font-size:13px;color:#5B6270}
+.tc b{font-size:16px;color:#1F2329}.tc .mg{margin:0;font-style:normal;white-space:nowrap}.tc{flex-wrap:wrap;row-gap:2px;align-content:center}.tc span{white-space:nowrap}.tc{padding:6px 8px;gap:6px}
+.tc{position:relative;overflow:hidden}
+.tc.on{border:2px solid #E5484D;padding:5px 9px;background:#FFF5F5}
+.tc .ck{position:absolute;right:0;top:0;width:22px;height:22px;background:#E5484D;clip-path:polygon(0 0,100% 0,100% 100%);color:#fff;font-size:11px;font-weight:700;font-style:normal;text-align:right;padding-right:2px;line-height:13px;box-sizing:border-box}
+.fpbox{border:1px solid #E3E5E8;border-radius:8px;background:#fff;overflow:hidden}.fpbox .fph{padding:8px 12px;background:#F7F8FA;border-bottom:1px solid #EEF0F3}
+.addf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#F5F8FF;border-bottom:1px solid #EEF0F3}.addf .ip{min-height:30px}
+.bpt{width:100%;border-collapse:collapse;font-size:13px}.bpt th{text-align:left;font-weight:500;color:#5B6270;padding:6px 8px;border-bottom:1px solid #F3D9BF}.bpt td{padding:8px;border-bottom:1px solid #F7EBDD;vertical-align:top;line-height:20px}
+.swl{flex:none;font-size:12px;color:#8A919F!important;white-space:nowrap}
+.fpx{margin:-4px 0 8px 92px;padding:8px 12px;border:1px solid #F3D9BF;border-top:0;border-radius:0 0 8px 8px;background:#FFFDF9}
+.lcard{border:1px solid #E3E5E8;border-radius:10px;margin-bottom:12px;overflow:hidden;background:#fff}
+.lcard .lh{padding:10px 16px;border-bottom:1px solid #E3E5E8;display:flex;justify-content:space-between;align-items:center}
+.lcols{display:flex;flex-wrap:wrap}
+.lcol{flex:1 1 320px;padding:14px 16px;min-width:0}
+.lcol+.lcol{border-left:1px solid #E3E5E8;background:#FAFBFC}
+.ctitle{font-weight:700;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tier .big{font-size:20px;font-weight:700;display:block;line-height:26px}
+.mg{display:inline-block;margin-top:4px;padding:0 6px;border-radius:4px;font-size:11px;line-height:18px}
+.mg.hi{background:#E3F4EA;color:#1E7B45}.mg.mid{background:#FFF4DB;color:#8A5A00}.mg.lo{background:#FDECEA;color:#B42318}
+.scroll{max-height:200px;overflow-y:auto;border:1px solid #EEF0F3;border-radius:6px;margin-top:6px;background:#fff}
+.scroll table th{position:sticky;top:0}
+.srow{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid #F0F1F2;padding:0 10px}
+.ico{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;background:none;color:#B42318}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-right:16px;min-height:32px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div><div id="pop"></div>
+<div id="vpanel" style="display:none!important;position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;white-space:nowrap;max-width:96vw;padding:8px 12px;background:#fff;border:1px solid #C9CDD4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const TODAY = '2026-12-21';
+const LINES = [
+  { k: 'tire', n: '轮胎', tiers: [['N', '原价', ''], ['A', '95%', '约 16%'], ['B', '92%', '约 13%'], ['C', '88%', '约 9%']],
+    packs: [{ id: 't1', n: '米其林热销规格包', items: [['米其林 浏览者 185/65R15', 560, 506], ['米其林 竞驰 195/65R15', 590, 535], ['米其林 浏览者 205/55R16', 620, 563]] }, { id: 't2', n: '马牌热销规格包', items: [['马牌 CC6 195/65R15', 480, 429], ['马牌 UC6 205/55R16', 560, 498]] }] },
+  { k: 'maint', n: '保养', tiers: [['N', '原价', ''], ['A', '95%', '约 26%'], ['B', '92%', '约 23%'], ['C', '88%', '约 19%']],
+    packs: [{ id: 'm1', n: '机油一口价包 · 美孚', items: [['美孚1号 0W-20 4L', 368, 299], ['美孚速霸2000 5W-30 4L', 238, 189]] }, { id: 'm2', n: '机滤一口价包 · 品牌机滤', items: [['曼牌机滤（主流车型）', 55, 39], ['马勒机滤（主流车型）', 52, 39], ['博世机滤（主流车型）', 48, 35]] }] },
+  { k: 'repair', n: '维修', tiers: [['N', '原价', ''], ['A', '98%', '约 34%'], ['B', '95%', '约 31%'], ['C', '92%', '约 28%']],
+    packs: [{ id: 'r1', n: '刹车片更换包', items: [['前刹车片（主流车型）', 420, 368], ['后刹车片（主流车型）', 380, 329]] }] },
+  { k: 'battery', n: '蓄电池', tiers: [['N', '原价', ''], ['A', '95%', '约 18%'], ['B', '92%', '约 15%'], ['C', '88%', '约 11%']],
+    packs: [{ id: 'b1', n: '蓄电池品牌包A 一口价', items: [['瓦尔塔 L2-400', 699, 599], ['风帆 L2-400', 560, 489]] }] },
+  { k: 'other', n: '其他', tiers: [['N', '原价', ''], ['A', '98%', '约 40%'], ['B', '95%', '约 37%']],
+    packs: [{ id: 'o1', n: '洗车美容包', items: [['标准洗车（5座）', 45, 35], ['精致洗车（5座）', 88, 68], ['空调滤芯更换', 120, 89]] }] }
+];
+const CONTRACTS = {
+  g1: [{ no: 'HT-2026-0012', start: '2026-07-01', end: '2027-06-30' }, { no: 'HT-2027-0088', start: '2027-07-01', end: '2028-06-30' }],
+  g3: [{ no: 'HT-2027-0003', start: '2027-02-01', end: '2028-01-31' }],
+  g6: [{ no: 'HT-2026-0050', start: '2026-04-01', end: '2027-03-31' }, { no: 'HT-2027-0120', start: '2027-04-01', end: '2028-03-31' }],
+  s4: [{ no: 'HT-2027-0091', start: '2027-01-01', end: '2027-12-31' }]
+};
+const nextMonth1 = (s) => { const x = d(s); return fmt(new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1))); };
+const month1s = (end) => { const o = []; let x = nextMonth1(TODAY); while (d(x) <= d(end)) { o.push(x); x = nextMonth1(x); } return o; };
+const CHAIN = ['一级商务长', 'FBP', '业务负责人'];
+const TYPE_PILL = { 新签: 'b', 续约: 'p', 调价: 'o' };
+const ST = { pending: ['审核中', 'o'], toActivate: ['审核通过 · 待激活', 'b'], scheduled: ['待生效', 'b'], active: ['生效中', 'g'], ended: ['已失效', 'n'], rejected: ['审核驳回', 'r'], withdrawn: ['已撤回', 'n'], voided: ['已作废', 'n'] };
+
+let seq = 100;
+const S = {
+  screen: 'list', cur: null, modal: null,
+  ents: [
+    { id: 'g1', name: '示例集团', coop: '合作中', vehicles: 520, subs: [{ id: 's1', name: '示例集团·华东分公司', coop: '合作中', vehicles: 150, subs: [] }, { id: 's2', name: '示例集团·华南分公司', coop: '合作中', vehicles: 150, subs: [] }, { id: 's3', name: '示例集团·华北分公司', coop: '合作中', vehicles: 150, subs: [] }, { id: 's4', name: '示例集团·西南分公司', coop: '未合作', vehicles: 150, subs: [] }] },
+    { id: 'g2', name: '示例企业B', coop: '未合作', vehicles: 180, subs: [] },
+    { id: 'g3', name: '示例企业C', coop: '签约中', vehicles: 320, subs: [{ id: 's5', name: '示例企业C·苏州分公司', coop: '签约中', vehicles: 150, subs: [] }] },
+    { id: 'g4', name: '示例企业D', coop: '未合作', vehicles: 120, subs: [{ id: 's6', name: '示例企业D·一分公司', coop: '未合作', vehicles: 150, subs: [] }, { id: 's7', name: '示例企业D·二分公司', coop: '未合作', vehicles: 150, subs: [] }] },
+    { id: 'g5', name: '示例企业E', coop: '签约中', vehicles: 410, subs: [] },
+    { id: 'g6', name: '示例企业F', coop: '合作中', vehicles: 350, subs: [{ id: 's8', name: '示例企业F·杭州分公司', coop: '合作中', vehicles: 150, subs: [] }] }
+  ],
+  quotes: [
+    { id: 'q0', ent: 'g1', type: '新签', by: '李商务', at: '2024-12-10 10:20', scope: { mode: 'part', subs: ['s1', 's2'] }, expStart: '2025-01-01', expEnd: '2025-12-31', start: '2025-01-01', end: '2025-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '—', status: 'ended', endWhy: '到期', step: 3, doc: 'SP-2024121001' },
+    { id: 'q1', ent: 'g1', type: '续约', by: '李商务', at: '2025-12-18 09:30', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2026-01-01', expEnd: '2026-12-31', start: '2026-01-01', end: '2026-12-31', lines: { tire: { tier: null, spDisc: 88, rows: [{ kind: 'pid', name: '米其林 浏览者 185/65R15（TR-0001）', price: 506 }, { kind: 'pid', name: '米其林 竞驰 195/65R15（TR-0002）', price: 535 }] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '—', status: 'active', step: 3, doc: 'SP-2025121801', contract: 'HT-2026-0012', pre: true, sign: true },
+    { id: 'q2', ent: 'g2', type: '新签', by: '赵商务', at: '2026-12-18 10:20', scope: { mode: 'self', subs: [] }, expStart: '2027-01-01', expEnd: '2027-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: null, spDisc: 90, rows: [] }, repair: { tier: 'A', rows: [] }, battery: { tier: 'B', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：车队规模较大，保养申请专项折扣', status: 'pending', step: 1, doc: 'SP-2026121801' },
+    { id: 'q3', ent: 'g3', type: '新签', by: '李商务', at: '2026-12-15 10:00', scope: { mode: 'all', subs: ['s5'] }, expStart: '2027-02-01', expEnd: '2028-01-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'C', rows: [] }, battery: { tier: 'B', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '—', status: 'toActivate', step: 3, doc: 'SP-2026121502', pre: true, sign: false },
+    { id: 'q5', ent: 'g1', type: '调价', by: '李商务', at: '2026-06-03 14:00', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2026-07-01', expEnd: '2026-12-31', lines: { tire: { tier: null, spDisc: 80, rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：客户要求轮胎再降价', status: 'rejected', step: 1, why: 'FBP 驳回：轮胎折扣低于成本线', doc: 'SP-2026060301' },
+    { id: 'q6', ent: 'g1', type: '调价', by: '李商务', at: '2026-06-10 11:00', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2026-07-01', expEnd: '2026-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：调整保养折扣', status: 'withdrawn', step: 0, doc: 'SP-2026061001' },
+    { id: 'q7', ent: 'g1', type: '续约', by: '李商务', at: '2026-11-20 16:30', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2027-01-01', expEnd: '2027-12-31', start: '2027-01-01', end: '2027-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '—', status: 'scheduled', step: 3, doc: 'SP-2026112001' },
+    { id: 'q8', ent: 'g1', type: '调价', by: '李商务', at: '2026-12-10 10:00', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2026-12-25', expEnd: '2026-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'A', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：保养折扣下调至 A 档', status: 'toActivate', step: 3, doc: 'SP-2026121001' },
+    { id: 'q9', ent: 'g1', type: '调价', by: '李商务', at: '2026-12-21 09:40', scope: { mode: 'part', subs: ['s1', 's2', 's3'] }, expStart: '2026-12-28', expEnd: '2026-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: null, spDisc: 93, rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：维修申请特殊折扣', status: 'pending', step: 0, doc: 'SP-2026122101' },
+    { id: 'q10', ent: 'g1', type: '调价', by: '李商务', at: '2025-09-01 10:00', scope: { mode: 'part', subs: ['s1', 's2'] }, expStart: '2025-10-01', expEnd: '2025-12-31', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：Q4 调价', status: 'voided', endWhy: '超时未激活（已过当前合同结束日）', step: 3, doc: 'SP-2025090101' },
+    { id: 'q11', ent: 's4', type: '新签', by: '周商务', at: '2026-12-20 15:00', scope: { mode: 'self', subs: [] }, expStart: '2027-01-01', expEnd: '2027-12-31', lines: { tire: { tier: 'A', rows: [] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：西南分公司单独合作', status: 'pending', step: 1, doc: 'SP-2026122001' },
+    { id: 'q12', ent: 'g6', type: '新签', by: '孙商务', at: '2026-03-10 10:00', scope: { mode: 'all', subs: ['s8'] }, expStart: '2026-04-01', expEnd: '2027-03-31', start: '2026-04-01', end: '2027-03-31', contract: 'HT-2026-0050', lines: { tire: { tier: 'B', rows: [] }, maint: { tier: null, spDisc: 90, rows: [{ kind: 'oil', name: '美孚 · 美孚1号', p4: 299, p1: 88 }, { kind: 'filter', name: '曼牌', price: 39 }] }, repair: { tier: 'B', rows: [] }, battery: { tier: 'A', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '—', status: 'active', step: 3, doc: 'SP-2026031001' },
+    { id: 'q4', ent: 'g5', type: '新签', by: '钱商务', at: '2026-12-19 09:10', scope: { mode: 'self', subs: [] }, expStart: '2027-01-01', expEnd: '2027-12-31', lines: { tire: { tier: null, spDisc: 82, rows: [{ kind: 'pid', name: '米其林 浏览者 215/55R17（TR-0030）', price: 560 }] }, maint: { tier: 'B', rows: [] }, repair: { tier: 'A', rows: [] }, battery: { tier: 'B', rows: [] }, other: { tier: 'A', rows: [] } }, reason: '示例：车队以轮胎消耗为主，申请轮胎特殊折扣', status: 'rejected', step: 1, why: 'FBP 驳回：轮胎特殊折扣低于成本线，请调整至 85% 以上', doc: 'SP-2026121901' }
+  ],
+  f: null, tried: false, act: null, tab: 'ents', v: { sp: '1', fp: 'B' }
+};
+
+(() => { const Q = (id) => S.quotes.find((q) => q.id === id);
+  Object.assign(Q('q0'), { at: '2025-06-10 10:20', expStart: '2025-07-01', expEnd: '2026-06-30', start: '2025-07-01', end: '2026-06-30' });
+  Object.assign(Q('q1'), { at: '2026-06-15 09:30', expStart: '2026-07-01', expEnd: '2027-06-30', start: '2026-07-01', end: '2027-06-30', contract: 'HT-2026-0012' });
+  Q('q1').lines.tire.rows.forEach((r, i) => { r.mg = [12, 10][i]; });
+  Object.assign(Q('q5'), { at: '2026-09-03 14:00', expStart: '2026-10-01', expEnd: '2027-06-30' });
+  Object.assign(Q('q6'), { at: '2026-09-10 11:00', expStart: '2026-10-01', expEnd: '2027-06-30' });
+  Object.assign(Q('q7'), { type: '调价', at: '2026-11-20 16:30', expStart: '2027-01-01', expEnd: '2027-06-30', start: '2027-01-01', end: '2027-06-30', reason: '示例：保养折扣调整' });
+  Object.assign(Q('q8'), { type: '续约', at: '2026-12-10 10:00', expStart: '2027-07-01', expEnd: '2028-06-30', reason: '—' });
+  Object.assign(Q('q9'), { at: '2026-12-21 09:40', expStart: '2027-01-01', expEnd: '2027-06-30' });
+  Object.assign(Q('q10'), { type: '续约', at: '2025-05-20 10:00', expStart: '2025-07-01', expEnd: '2026-06-30', endWhy: '超时未激活（超过预计开始时间 6 个月）' });
+  Q('q4').lines.tire.rows.forEach((r) => { r.mg = 8; });
+  Object.assign(Q('q3'), { pre: true, sign: true });
+})();
+const $ = (s) => document.querySelector(s);
+const ent = (id) => S.ents.find((e) => e.id === id) || S.ents.flatMap((e) => e.subs).find((x) => x.id === id);
+const parentOf = (subId) => S.ents.find((e) => e.subs.some((x) => x.id === subId));
+const subName = (id) => { for (const e of S.ents) { const x = e.subs.find((s) => s.id === id); if (x) return x.name; } return id; };
+const qs = (entId) => S.quotes.filter((q) => q.ent === entId);
+const activeQ = (entId) => qs(entId).find((q) => q.status === 'active');
+const openQ = (entId) => qs(entId).find((q) => ['pending', 'toActivate'].includes(q.status));
+const pill = (t, c) => `<span class="pill ${c}">${t}</span>`;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const d = (s) => new Date(s + 'T00:00:00Z');
+const fmt = (dt) => dt.toISOString().slice(0, 10);
+const addDays = (s, n) => { const x = d(s); x.setUTCDate(x.getUTCDate() + n); return fmt(x); };
+const addMonths = (s, n) => { const x = d(s); x.setUTCMonth(x.getUTCMonth() + n); return fmt(x); };
+const within6m = (a, b) => d(a) >= d(addMonths(b, -6)) && d(a) <= d(addMonths(b, 6));
+const hasBp = (l) => !!(l && l.bp && Object.values(l.bp).some((v) => v != null));
+const isSpecial = (q) => LINES.some((L) => { const l = q.lines[L.k] || {}; return l.mode === 'sp' || l.spDisc != null || (l.rows || []).length || hasBp(l); });
+const pctNum = (t) => { const m = /^(\d+)%$/.exec(t); return m ? Number(m[1]) : null; };
+const mgCls = (t) => { const n = parseInt(String(t).replace(/\D/g, ''), 10); return n >= 25 ? 'hi' : n >= 15 ? 'mid' : 'lo'; };
+const OIL_CAT = { '美孚': ['美孚1号', '美孚速霸2000', '美孚力霸'], '壳牌': ['超凡喜力', '喜力HX7', '极净超凡'], '嘉实多': ['极护', '磁护', '嘉力'] };
+const OIL_L = ['1L', '4L', '5L'];
+const FILTER_BRANDS = ['曼牌', '马勒', '博世', '途虎精选'];
+const BAT_PACKS = [
+  { id: 'p1', n: '品牌包1', brands: '天鹅、城市先锋、三冠/鸿雁、川西、驾驰、正统、欧司朗、理士、冠军、统帅、BERGA、韩泰', min: 58 },
+  { id: 'p2', n: '品牌包2', brands: '风帆长寿命、骆驼Classic、瓦尔塔星标、超威、杰士、汤浅、风帆、AC德科、骆驼金标、骆驼2S、博世、骆驼橙/绿标、瓦尔塔', min: 68 },
+  { id: 'p3', n: '品牌包3', brands: '其他品牌（莫尔、瓦尔塔黄标、瓦尔塔紫金（新紫标）等）', min: 70 }];
+const FP_LINES = ['tire', 'maint'];
+const TIRE_CAT = { 'TR-0030': '米其林 浏览者 215/55R17', 'TR-0031': '马牌 CC6 205/60R16', 'TR-0032': '固特异 安乘 195/60R15' };
+const spFromGeneral = (lines) => { const o = {}; LINES.forEach((L) => { const l = lines[L.k] || {}; const t = L.tiers.find((x) => x[0] === l.tier);
+  o[L.k] = { disc: t ? pctNum(t[1]) : null, rows: (l.packs || []).flatMap((id) => packOf(id).items.map((i) => ({ name: i[0], price: i[2] }))), add: null }; }); return o; };
+const lineText = (k, l) => { const L = LINES.find((x) => x.k === k); if (!l) return '未选择'; if (hasBp(l)) return `<span class="pill o">特殊</span> 品牌包 ${BAT_PACKS.map((p) => l.bp[p.id] + '%').join(' / ')}`; if (l.spDisc != null) return `<span class="pill o">特殊</span> ${l.spDisc}%`; if (!l.tier) return '未选择'; const t = L.tiers.find((t) => t[0] === l.tier); return !t ? '未选择' : t[0] === 'N' ? '无折扣' : `折扣${t[0]} · ${t[1]}`; };
+const packOf = (id) => { for (const L of LINES) { const p = L.packs.find((x) => x.id === id); if (p) return p; } };
+const packHtml = (p) => `<div class="scroll"><table><thead><tr><th>商品</th><th>官网价</th><th>一口价</th></tr></thead><tbody>${p.items.map((i) => `<tr><td>${i[0]}</td><td><s class="hint">¥${i[1]}</s></td><td><b>¥${i[2]}</b></td></tr>`).join('')}</tbody></table></div>`;
+const scopeText = (q) => q.scope.mode === 'self' ? '仅本公司' : q.scope.mode === 'all' ? '本公司 + 全部下属分公司' : `本公司 + 部分分公司（${q.scope.subs.length} 家）`;
+const scopeList = (q) => ['本公司'].concat(q.scope.subs.map(subName));
+const statusOf = (entId) => { const a = activeQ(entId), o = openQ(entId); if (a && o) return [`生效中 · ${o.type}${ST[o.status][0]}`, 'o']; if (o) return ST[o.status]; if (a) return ST.active; const sc = qs(entId).find((q) => q.status === 'scheduled'); return sc ? ST.scheduled : ['无报价', 'n']; };
+const lastRej = (entId) => { const all = qs(entId), last = all[all.length - 1]; return last && last.status === 'rejected' && !openQ(entId) ? last : null; };
+const qState = (entId) => { const o = openQ(entId), a = activeQ(entId);
+  if (o && o.status === 'pending') return 'pending'; if (o) return 'toActivate'; if (lastRej(entId)) return 'rejected'; if (a) return 'active'; return 'none'; };
+const subStatus = (sid) => { const p = parentOf(sid); const a = activeQ(p.id) || openQ(p.id); if (!a || !a.scope.subs.includes(sid)) return ['未覆盖', 'n']; return a.status === 'active' ? ['沿用集团报价', 'b'] : ['集团报价' + ST[a.status][0], 'o']; };
+
+let _rendering = false;
+function render() { if (_rendering) return; _rendering = true; try { _render(); } finally { _rendering = false; } }
+function _render() {
+  const app = $('#app');
+  const crumb = S.screen === 'list' ? '大客运营系统 / 合作企业管理' : '大客运营系统 / 合作企业管理 / 价格管理';
+  app.innerHTML = `<div class="top"><span>${crumb}</span><span class="demo">可点击原型 v17 · 示例数据 · 今天 ${TODAY}</span></div>` + (S.screen === 'list' ? tabs() + (S.tab === 'todo' ? todoView() : listView()) : mgmtView());
+  document.getElementById('vpanel').innerHTML = `<b>方案对比</b><span>一口价：</span><button class="btn sm ${S.v.fp === 'A' ? 'pri' : ''}" onclick="setV('fp','A')">A 门槛拦截</button><button class="btn sm ${S.v.fp === 'B' ? 'pri' : ''}" onclick="setV('fp','B')">B 提示预警</button>`;
+  $('#pop').innerHTML = popHtml() + (S.toast ? `<div style="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1F2329;color:#fff;padding:8px 16px;border-radius:8px;z-index:60">${esc(S.toast)}</div>` : '');
+  $('#modal').innerHTML = S.modal === 'quote' ? quoteModal() : S.modal === 'confirm' ? quoteModal() + confirmModal() : S.modal === 'activate' ? activateModal() : S.modal === 'detail' ? detailModal() : S.modal === 'withdraw' ? withdrawModal() : '';
+}
+
+function todoQs() { return S.quotes.filter((q) => q.status === 'toActivate'); }
+function tabs() { const n = todoQs().length;
+  return `<div class="tabs"><a class="${S.tab === 'ents' ? 'on' : ''}" onclick="S.tab='ents';S.screen='list';render()">合作企业</a><a class="${S.tab === 'todo' ? 'on' : ''}" onclick="S.tab='todo';S.screen='list';render()">待激活报价${n ? `<span class="badge">${n}</span>` : ''}</a></div>`; }
+function todoView() { const list = todoQs();
+  return `<h1 style="margin-bottom:6px">待激活报价</h1><div class="hint" style="margin-bottom:14px">审批已通过、等待运营激活的新签 / 续约报价（调价审批通过后按所选月 1 日自动生效，不在此列）</div>
+  <div class="tbl"><table class="rec"><thead><tr><th>企业</th><th>报价类型</th><th>审批单号</th><th>发起人</th><th>预计合作时间</th><th>操作</th></tr></thead><tbody>
+  ${list.length ? list.map((q) => `<tr><td><a onclick="S.tab='ents';go('${q.ent}')">${ent(q.ent).name}</a></td><td>${pill(q.type, TYPE_PILL[q.type])}</td><td><a>${q.doc} ↗</a></td><td>${q.by || '—'}</td><td>${q.expStart} ~ ${q.expEnd}</td><td class="rops"><a onclick="detail('${q.id}')">查看</a><a onclick="openActivate('${q.id}')">激活</a></td></tr>`).join('') : '<tr><td colspan="6" class="hint" style="text-align:center;padding:24px">暂无待激活报价</td></tr>'}
+  </tbody></table></div>`; }
+function listView() {
+  const ops = (id) => `<a class="op">企业车牌导入</a><a class="op" onclick="go('${id}')">价格管理</a><a class="op">设置超级管理员</a><a class="op">停止合作</a><a class="op">合作业务</a><a class="op">详情</a>`;
+  const coop = (c) => `<span style="color:${c === '合作中' ? '#2E8B3A' : c === '签约中' ? '#2F6FE4' : '#8A919F'}">${c}</span>`;
+  let rows = '', n = 0;
+  S.ents.forEach((e) => {
+    rows += `<tr><td style="text-align:center">${++n}</td><td><b>${e.name}</b> <span class="pill n">集团/本公司</span></td><td style="text-align:center">${coop(e.coop)}</td><td style="text-align:center">企业H5</td><td class="ops">${ops(e.id)}</td></tr>`;
+    e.subs.forEach((x) => { rows += `<tr class="child"><td style="text-align:center">${++n}</td><td>└ ${x.name} <span class="pill b">分公司</span></td><td style="text-align:center">${coop(x.coop)}</td><td style="text-align:center">企业H5</td><td class="ops">${ops(x.id)}</td></tr>`; });
+  });
+  return `<h1 style="margin-bottom:16px">合作企业管理</h1>
+  <div class="row" style="gap:14px;margin-bottom:16px;flex-wrap:wrap"><label class="row" style="gap:8px">企业名称:<select class="ip" style="width:240px"><option>请选择</option>${S.ents.map((e) => `<option>${e.name}</option>`).join('')}</select></label>
+    <label class="row" style="gap:8px">合作状态:<select class="ip" style="width:200px"><option>全部</option><option>合作中</option><option>签约中</option><option>未合作</option></select></label>
+    <button class="btn blue">查询</button><button class="btn blue" onclick="openQuote(null,'新签')">发起报价</button><button class="btn blue">添加合作企业</button><button class="btn blue">企业账号</button></div>
+  <div class="tbl"><table class="elist"><thead><tr><th style="width:70px;text-align:center">序号</th><th>企业名称</th><th style="width:120px;text-align:center">合作状态</th><th style="width:120px;text-align:center">合作模式</th><th style="text-align:center">操作</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function fpDetail(rows, open) {
+  if (!rows.length) return '<span class="hint">—</span>';
+  const KN = { oil: '机油', filter: '机滤', pid: '' }, hasMg = rows.some((r) => r.kind === 'pid' || !r.kind);
+  const tb = `<div class="scroll"><table><thead><tr><th>商品</th><th>一口价（结算价）</th>${hasMg ? '<th>预估毛利率</th>' : ''}</tr></thead><tbody>${rows.map((r) => `<tr><td>${KN[r.kind || 'pid'] ? `<span class="pill n">${KN[r.kind]}</span> ` : ''}${esc(r.name)}</td><td>${r.kind === 'oil' ? `4L <b>¥${r.p4}</b> · 1L <b>¥${r.p1}</b>` : `<b>¥${r.price}</b>`}</td>${hasMg ? `<td>${r.mg != null ? r.mg + '%' : '—'}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  return open ? `<div style="margin-bottom:4px">${pill('特殊', 'o')} 一口价 ${rows.length} 款</div>${tb}` : `<details><summary style="cursor:pointer">${pill('特殊', 'o')} 一口价 ${rows.length} 款</summary>${tb}</details>`;
+}
+function isSpLine(l) { return l.spDisc != null || hasBp(l) || (l.rows || []).length > 0; }
+function discText(L, l) {
+  if (hasBp(l)) return BAT_PACKS.map((p) => `<div>${p.n}：<b>${l.bp[p.id]}%</b></div>`).join('');
+  if (l.spDisc != null) return `<b>${l.spDisc}%</b>`;
+  const t = l.tier && L.tiers.find((x) => x[0] === l.tier); return !t ? '<span class="hint">未选择</span>' : t[0] === 'N' ? '<b>无折扣</b>（原价）' : `折扣${t[0]} · <b>${t[1]}</b>`;
+}
+function quoteBlock(q, open) {
+  const lines = LINES.map((L) => { const l = q.lines[L.k] || {}, sp = isSpLine(l);
+    return `<tr><td>${L.n}${L.k === 'other' ? `<div class="hint" style="font-size:11px">除轮胎、保养、维修、蓄电池外的商品</div>` : ''}</td><td>${sp ? pill('特殊报价', 'o') : pill('通用报价', 'g')}</td><td>${discText(L, l)}</td><td>${FP_LINES.includes(L.k) ? fpDetail(l.rows || [], open) : ''}</td></tr>`; }).join('');
+  const names = esc(JSON.stringify(scopeList(q)));
+  return `<div class="grid g4" style="margin-bottom:12px">
+    <div><div class="lbl">报价类型</div>${pill(q.type, TYPE_PILL[q.type])} ${isSpecial(q) ? pill('特殊报价', 'o') : pill('通用报价', 'g')}</div>
+    <div><div class="lbl">报价时间</div><b>${q.start ? q.start + ' ~ ' + q.end : '激活时确认'}</b></div>
+    <div><div class="lbl">适用企业范围</div><b>共 ${scopeList(q).length} 家企业</b> <span class="hint">${scopeText(q)}</span> <a style="white-space:nowrap" data-n="${names}" onclick="showScope(this)">查看详情</a></div>
+    <div><div class="lbl">审批单号</div><a>${q.doc} ↗</a></div></div>
+  <div class="tbl"><table><thead><tr><th style="width:90px">业务线</th><th style="width:110px">报价方式</th><th style="width:220px">折扣价（其余商品）</th><th>一口价（优先成交）</th></tr></thead><tbody>${lines}<tr><td>工时费</td><td colspan="3"><span class="hint">不享受任何优惠</span></td></tr></tbody></table></div>
+  ${q.reason && q.reason !== '—' ? `<div class="warn n" style="margin-top:10px"><b>原因说明：</b>${esc(q.reason)}</div>` : ''}`;
+}
+function showScope(el) { S.pop = JSON.parse(el.dataset.n); render(); }
+function popHtml() { if (!S.pop) return '';
+  return `<div class="mask" style="z-index:40;align-items:center" onclick="if(event.target===this){S.pop=null;render()}"><div class="dlg sm" style="width:420px"><div class="dh"><b>适用企业范围（${S.pop.length} 家）</b><button class="btn sm" onclick="S.pop=null;render()">关闭</button></div>
+    <div style="padding:8px 22px 18px">${S.pop.map((n, i) => `<div class="srow"><span style="flex:1">${n === '本公司' ? '本公司（集团）' : n}</span><span class="hint">${i === 0 ? '本公司' : '分公司'}</span></div>`).join('')}</div></div></div>`;
+}
+
+const STATUS_DOC = [['pending', '已提交，审批链未走完'], ['withdrawn', '商务在审核中主动撤回，可修改后重新发起'], ['rejected', '审批任一节点驳回，可修改后重新提交'], ['toActivate', '审批全部通过，等待运营激活（新签、续约；可关联合同或无合同激活；调价无需激活）'], ['scheduled', '已激活，或调价审批通过，但生效日未到（调价在所选月 1 日生效）'], ['active', '在报价时间内，下单按此价格结算'], ['ended', '到期，或被新的续约 / 调价替代后截止（见失效原因）'], ['voided', '审批通过后超时未激活，自动作废（新签 / 续约超过预计开始时间 6 个月）']];
+function recOps(q) {
+  const v = `<a onclick="detail('${q.id}')">查看</a>`;
+  if (q.status === 'pending') return v + `<a onclick="askWithdraw('${q.id}')">撤回</a>`;
+  if (q.status === 'withdrawn' || q.status === 'voided') return v + `<a onclick="openQuote('${q.ent}','${q.type}','${q.id}')">重新发起</a>`;
+  if (q.status === 'rejected') return v + `<a onclick="openQuote('${q.ent}','${q.type}','${q.id}')">修改后重新提交</a>`;
+  if (q.status === 'toActivate') return v + `<a onclick="openActivate('${q.id}')">激活</a>`;
+  return v;
+}
+function askWithdraw(id) { S.wd = id; S.modal = 'withdraw'; render(); }
+function withdrawModal() { const q = S.quotes.find((x) => x.id === S.wd);
+  return `<div class="mask" style="align-items:center"><div class="dlg sm" style="width:440px"><div class="dh"><b>撤回报价</b></div><div style="padding:18px 22px">确定撤回 ${q.type}报价 <b>${q.doc}</b>？撤回后审批流终止，可修改后重新发起。</div>
+    <div class="df"><span></span><span class="row"><button class="btn" onclick="closeM()">取消</button><button class="btn pri" onclick="doWithdraw()">确认撤回</button></span></div></div></div>`; }
+function doWithdraw() { const q = S.quotes.find((x) => x.id === S.wd); q.status = 'withdrawn'; S.modal = null; render(); }
+const QS_META = { none: ['无', 'n'], pending: ['审核中', 'o'], toActivate: ['审核通过 · 待激活', 'b'], active: ['审核通过 · 生效中', 'g'], rejected: ['审核驳回', 'r'] };
+function stateBar(st) {
+  const items = [['none', '无'], ['pending', '审核中'], ['active', '审核通过（生效中 / 待激活）'], ['rejected', '审核驳回']];
+  const cur = st === 'toActivate' ? 'active' : st;
+  return `<div class="sbar"><span class="lbl" style="margin:0 8px 0 0">报价状态</span>${items.map(([k, t]) => `<span class="sb ${k === cur ? 'on ' + k : ''}">${t}</span>`).join('<span class="sbs"></span>')}
+    <span class="hint" style="margin-left:auto">示例企业：${[['g4', '无'], ['g2', '审核中'], ['g1', '生效中'], ['g3', '待激活'], ['g5', '驳回']].map(([id, t]) => `<a onclick="go('${id}')">${t}</a>`).join(' · ')}</span></div>`;
+}
+function mgmtView() {
+  const isSub = S.ents.every((e) => e.id !== S.cur);
+  const e = ent(S.cur), a = activeQ(e.id), o = openQ(e.id);
+  const hist = qs(e.id).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
+  let body = '';
+  if (isSub) {
+    const p = parentOf(S.cur), pa = activeQ(p.id), inh = pa && pa.scope.subs.includes(S.cur);
+    body += `<div class="card inh"><div class="inh-h"><span class="inh-tag">继承</span><b>继承报价</b><span class="hint" style="margin-left:6px">来自集团「<a onclick="go('${p.id}')">${p.name}</a>」· 只读，集团报价变更后自动同步</span></div>
+      <div style="padding:16px 20px">${a ? `<div class="warn o" style="margin-bottom:12px">本分公司已有独立生效报价，以独立报价为准，继承报价不生效。</div>` : ''}${inh ? quoteBlock(pa) : `<div style="text-align:center;color:#5B6270;padding:24px">无 · 本分公司不在集团报价的适用范围内</div>`}</div></div>`;
+    if (a) body += `<div class="card" style="border-color:#B9DFC4"><h2>当前生效报价（独立）</h2>${quoteBlock(a)}</div>`;
+  } else {
+    body += a ? `<div class="card" style="border-color:#B9DFC4"><h2>当前生效报价</h2>${quoteBlock(a)}</div>`
+      : `<div class="card" style="text-align:center;color:#5B6270;padding:36px">当前无生效报价<div class="hint" style="margin-top:6px">下单按官网价结算，报价进展见下方报价记录</div></div>`;
+  }
+  const dis = o ? 'disabled title="存在审核中 / 待激活的报价"' : '';
+  const btns = a ? `<button class="btn" ${dis} onclick="openQuote('${e.id}','续约')">发起续约</button><button class="btn pri" ${dis} onclick="openQuote('${e.id}','调价')">发起调价</button>`
+    : `<button class="btn pri" ${dis} onclick="openQuote('${e.id}','新签')">${isSub ? '发起独立报价' : '发起报价'}</button>`;
+  return `<div class="row sp" style="margin-bottom:16px"><h1>价格管理 · ${e.name} <span class="pill ${isSub ? 'b' : 'n'}" style="vertical-align:middle">${isSub ? '分公司' : '集团/本公司'}</span></h1>
+    <div class="row"><button class="btn" onclick="back()">返回列表</button>${btns}</div></div>
+    ${body}
+    <div class="card"><div class="row sp" style="margin-bottom:12px"><h2 style="margin:0">报价记录</h2><span class="hint">${isSub ? '本分公司独立发起的报价（不含继承的集团报价）' : '商务发起的所有报价'}，按发起时间倒序</span></div>
+    <div class="tbl"><table class="rec"><thead><tr><th>审批单号</th><th>报价类型</th><th>报价方式</th><th>发起人</th><th>发起时间</th><th>报价时间</th><th>状态</th><th>失效原因</th><th>操作</th></tr></thead><tbody>
+    ${hist.length ? hist.map((q) => `<tr><td><a>${q.doc} ↗</a></td><td>${pill(q.type, TYPE_PILL[q.type])}</td><td>${isSpecial(q) ? '特殊报价' : '通用报价'}</td><td>${q.by || '—'}</td><td>${q.at || '—'}</td><td>${q.start ? q.start + ' ~ ' + q.end : ['rejected', 'withdrawn', 'voided'].includes(q.status) ? '—' : '<span class="hint">激活时确认</span>'}</td><td>${pill(ST[q.status][0], ST[q.status][1])}</td><td class="hint">${q.endWhy || '—'}</td><td class="rops">${recOps(q)}</td></tr>`).join('') : `<tr><td colspan="9" class="hint" style="text-align:center;padding:20px">暂无${isSub ? '独立' : ''}报价记录</td></tr>`}
+    </tbody></table></div>
+    <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">状态说明</summary><div class="stlegend">${STATUS_DOC.map(([k, t]) => `<div>${pill(ST[k][0], ST[k][1])}<span>${t}</span></div>`).join('')}</div></details></div>`;
+}
+
+function stepsHtml(q) {
+  return ['商务发起'].concat(CHAIN).map((n, i) => { const c = i === 0 ? 'done' : i - 1 < q.step ? 'done' : i - 1 === q.step ? 'now' : 'todo'; return `<span class="st ${c}">${n}${i === 0 ? '' : c === 'done' ? ' · 已通过' : c === 'now' ? ' · 审批中' : ''}</span>`; }).join('→');
+}
+
+/* ---------- 发起报价 ---------- */
+function timesFor(type, a, rej) {
+  if (rej) return [rej.expStart, rej.expEnd];
+  if (type === '续约' && a) return [addDays(a.end, 1), addMonths(a.end, 12)];
+  if (type === '调价' && a) return [nextMonth1(TODAY), a.end];
+  return ['', ''];
+}
+function openQuote(entId, type, srcId) {
+  const e = entId ? ent(entId) : null, a = e ? activeQ(e.id) : null;
+  const rej = srcId ? S.quotes.find((x) => x.id === srcId) : (e ? lastRej(e.id) : null);
+  const src = rej || a;
+  const [expStart, expEnd] = timesFor(type, a, rej);
+  const lines = {}; LINES.forEach((L) => { const l = src ? (src.lines[L.k] || {}) : {}; lines[L.k] = { tier: l.tier || null, spDisc: l.spDisc ?? null, rows: JSON.parse(JSON.stringify(l.rows || [])), bp: l.bp ? { ...l.bp } : { p1: null, p2: null, p3: null }, add: null, msg: '', mode: l.spDisc != null || hasBp(l) ? 'sp' : 'gen', fpOpen: false }; });
+  S.f = { type, ent: entId || '', locked: !!entId, typeLocked: !!entId, scope: src ? JSON.parse(JSON.stringify(src.scope)) : { mode: 'self', subs: [] }, q: '',
+    expStart, expEnd, lines, reason: rej ? rej.reason : '', fromRej: !!rej };
+  S.tried = false; S.modal = 'quote'; render();
+}
+function setType(t) { const f = S.f, e = f.ent ? ent(f.ent) : null, a = e ? activeQ(e.id) : null; f.type = t; [f.expStart, f.expEnd] = timesFor(t, a, null); render(); }
+function fErrors() {
+  const f = S.f, e = f.ent ? ent(f.ent) : null, a = e ? activeQ(e.id) : null, errs = {};
+  if (!e) errs.ent = '请选择企业';
+  else if (openQ(e.id)) errs.ent = '该企业存在审批中 / 待激活的报价，暂不可发起';
+  else if (f.type === '新签' && a) errs.type = '该企业已有生效报价，请选择「续约」或「调价」';
+  else if (f.type !== '新签' && !a) errs.type = '该企业暂无生效报价，只能选择「新签」';
+  if (f.scope.ws && !f.scope.subs.length) errs.scope = '请至少选择一家分公司';
+  if (!f.expStart || !f.expEnd) errs.time = '请填写预计合作时间';
+  else if (d(f.expEnd) <= d(f.expStart)) errs.time = '结束时间需晚于开始时间';
+  else if (f.type === '续约' && a && d(f.expStart) <= d(a.end)) errs.time = `续约开始时间需晚于当前报价结束日 ${a.end}`;
+  else if (f.type === '调价' && a && d(f.expStart) > d(a.end)) errs.time = '当前合同剩余不足一个月，请发起续约';
+  const miss = LINES.filter((L) => { const l = f.lines[L.k]; return l.mode === 'gen' && !l.tier; }).map((L) => L.n);
+  const oilMiss = f.lines.maint.mode === 'sp' && f.lines.maint.rows.some((r) => r.kind === 'oil' && !(r.p4 > 0 && r.p1 > 0));
+  const mgMiss = f.lines.tire.mode === 'sp' && f.lines.tire.rows.some((r) => r.mg === '' || r.mg == null);
+  if (miss.length) errs.lines = '请为以下业务线选择折扣档位（或无折扣）：' + miss.join('、');
+  else if (oilMiss) errs.lines = '请填写每个机油系列的 4L / 1L 结算价';
+  else if (mgMiss) errs.lines = '请填写轮胎一口价商品的预估毛利率';
+  else if (LINES.some((L) => { const l = f.lines[L.k]; return l.mode === 'sp' && L.k !== 'battery' && !(l.spDisc > 0 && l.spDisc <= 100); })) errs.lines = '特殊报价需填写 1–100 之间的特殊折扣';
+  else if (f.lines.battery.mode === 'sp' && BAT_PACKS.some((p) => { const v = f.lines.battery.bp[p.id]; return !(v >= p.min && v <= 100); })) errs.lines = '蓄电池需为每个品牌包填写折扣，且不低于该包的下限';
+  const sp = isSpecial(f);
+  if ((sp || f.type === '调价') && !f.reason.trim()) errs.reason = sp ? '含特殊报价，必须填写理由' : '调价必须填写原因';
+  return errs;
+}
+function scopeT(e, f) {
+  const ws = f.scope.ws === true || (f.scope.ws == null && f.scope.mode !== 'self');
+  const radio = `<div class="row" style="gap:20px;margin-bottom:${ws ? 10 : 0}px"><span class="lbl" style="margin:0">生效范围</span>
+    <label class="row" style="gap:6px;cursor:pointer"><input type="radio" name="ws" ${ws ? '' : 'checked'} onchange="setWs(false)">仅本公司</label>
+    <label class="row" style="gap:6px;cursor:pointer${e.subs.length ? '' : ';opacity:.5'}"><input type="radio" name="ws" ${ws ? 'checked' : ''} ${e.subs.length ? '' : 'disabled'} onchange="setWs(true)">本公司及下级分公司${e.subs.length ? '' : '<span class="hint">（无下级分公司）</span>'}</label></div>`;
+  if (!ws) return radio;
+  const sel = f.scope.subs, kw = f.q || '', rest = e.subs.filter((x) => !sel.includes(x.id) && (!kw || x.name.includes(kw)));
+  return radio + `
+    ${e.subs.length ? `<div class="grid g2">
+      <div style="border:1px solid #E3E5E8;border-radius:8px;background:#fff"><div class="row sp" style="padding:8px 12px;border-bottom:1px solid #EEF0F3"><span class="hint">可选下属分公司（${e.subs.length - sel.length}）</span><button class="btn sm" ${e.subs.length === sel.length ? 'disabled' : ''} onclick="scopeAll(true)">全部添加 →</button></div>
+        <div style="padding:8px 12px;border-bottom:1px solid #EEF0F3"><input class="ip" style="width:100%;min-height:32px" placeholder="搜索分公司" value="${esc(kw)}" oninput="S.f.q=this.value;render();const i=document.getElementById('kw');i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))" id="kw"></div>
+        <div style="max-height:132px;overflow-y:auto">${rest.map((x) => `<div class="srow"><span style="flex:1">${x.name}</span><button class="lk" onclick="toggleSub('${x.id}',true)">添加</button></div>`).join('') || '<div class="hint" style="padding:10px">没有可添加的分公司</div>'}</div></div>
+      <div style="border:1px solid #1F2329;border-radius:8px;background:#fff"><div class="row sp" style="padding:8px 12px;border-bottom:1px solid #EEF0F3"><b>已选（本公司 + ${sel.length} 家分公司）</b><button class="btn sm" ${sel.length ? '' : 'disabled'} onclick="scopeAll(false)">全部移除</button></div>
+        <div style="max-height:176px;overflow-y:auto">${sel.map((id) => `<div class="srow"><span style="flex:1">${subName(id)}</span><button class="lk" onclick="toggleSub('${id}',false)">移除</button></div>`).join('') || '<div class="hint" style="padding:10px">仅本公司</div>'}</div></div></div>` : ''}
+`;
+}
+const TRASH = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
+function rowList(L, l, kind) {
+  const list = l.rows.map((r, i) => [r, i]).filter(([r]) => (r.kind || 'pid') === kind);
+  const del = (i) => `<button class="ico" aria-label="删除" title="删除" onclick="spDel('${L.k}',${i})">${TRASH}</button>`;
+  const inp = (i, f, v, w) => `<input class="ip" type="number" style="width:${w || 76}px;min-height:30px" value="${v ?? ''}" onchange="spRow('${L.k}',${i},'${f}',this.value)">`;
+  const row = ([r, i]) => kind === 'oil' ? `<div class="srow"><span style="flex:1;min-width:0">${esc(r.name)}</span>4L ¥${inp(i, 'p4', r.p4)}1L ¥${inp(i, 'p1', r.p1)}${del(i)}</div>`
+    : kind === 'pid' ? `<div class="srow"><span style="flex:1;min-width:0">${esc(r.name)}</span>¥${inp(i, 'price', r.price, 84)}<span class="hint">预估毛利</span>${inp(i, 'mg', r.mg, 60)}%${del(i)}</div>`
+    : `<div class="srow"><span style="flex:1;min-width:0">${esc(r.name)}</span>¥${inp(i, 'price', r.price, 84)}${del(i)}</div>`;
+  return `<div class="scroll" style="max-height:220px">${list.length ? list.map(row).join('') : '<div class="hint" style="padding:8px 10px">暂未配置</div>'}</div>`;
+}
+function fpEditor(L, l) {
+  const ad = l.add, msg = l.msg ? `<div class="hint" style="color:#1E7B45;margin:6px 0">${l.msg}</div>` : '';
+  const err = ad && ad.err ? `<span class="err" style="margin:0">${ad.err}</span>` : '';
+  const btns = `<button class="btn sm" onclick="spAddCancel('${L.k}')">取消</button><button class="btn sm pri" onclick="spAddOk('${L.k}')">确定添加</button>`;
+  if (L.k === 'maint') {
+    const box = (kind, title, sub) => { const n = l.rows.filter((r) => r.kind === kind).length, on = ad && ad.kind === kind;
+      let form = '';
+      if (on && kind === 'oil') { const all = OIL_CAT[ad.brand] || [], sel = ad.sel || [];
+        form = `<div class="addf" style="flex-direction:column;align-items:stretch"><div class="row" style="gap:6px"><select class="ip" onchange="spAddSet('maint','brand',this.value);S.f.lines.maint.add.sel=[];render()"><option value="">选择品牌</option>${Object.keys(OIL_CAT).map((b) => `<option ${ad.brand === b ? 'selected' : ''}>${b}</option>`).join('')}</select><span class="hint">选择系列（可多选）</span></div>
+        ${ad.brand ? `<div class="row" style="gap:14px;flex-wrap:wrap"><label class="row" style="gap:4px"><input type="checkbox" ${sel.length === all.length ? 'checked' : ''} onchange="oilAll(this.checked)"><b>全系列</b></label>${all.map((x) => `<label class="row" style="gap:4px"><input type="checkbox" ${sel.includes(x) ? 'checked' : ''} onchange="oilSel('${x}',this.checked)">${x}</label>`).join('')}</div>` : ''}
+        <div class="row" style="gap:6px"><span class="hint" style="flex:1">每个系列自动生成 4L、1L 两个结算价</span>${btns}</div>${err}</div>`; }
+      if (on && kind === 'filter') form = `<div class="addf"><select class="ip" onchange="spAddSet('maint','brand',this.value)"><option value="">选择品牌</option>${FILTER_BRANDS.map((b) => `<option ${ad.brand === b ? 'selected' : ''}>${b}</option>`).join('')}</select>
+        <label class="row" style="gap:4px">结算价 ¥<input class="ip" type="number" style="width:90px" value="${ad.price}" onchange="spAddSet('maint','price',this.value)"></label>${btns}${err}</div>`;
+      return `<div class="fpbox"><div class="row sp fph"><span><b>${title}</b> <span class="hint">${sub} · ${n} 条</span></span><button class="btn sm" onclick="spAddOpen('maint','${kind}')">+ 添加</button></div>${form}${rowList(L, l, kind)}</div>`; };
+    return msg + `<div class="warn o" style="margin-bottom:8px">提醒：仅车辆数大于 300 台的企业可报一口价，否则审核将被驳回。</div><div style="display:grid;gap:10px">${box('oil', '机油', '品牌 + 系列（4L / 1L）')}${box('filter', '机滤', '按品牌')}</div><div class="hint" style="margin-top:6px">同一商品按一口价成交，不叠加折扣</div>`;
+  }
+  return `${msg}<div class="warn o" style="margin-bottom:8px">提醒：仅车辆数大于 300 台的企业可报一口价，否则审核将被驳回。</div><div class="row sp" style="margin:6px 0"><span class="hint">${l.rows.length} 款 · 预估毛利率由商务填写，供财务审批和提成参考</span><span class="row" style="gap:6px"><button class="btn sm" onclick="spImport('${L.k}')">批量导入</button><button class="btn sm" onclick="spAddOpen('${L.k}','pid')">+ 添加商品</button></span></div>
+    ${ad ? `<div class="addf"><input class="ip" style="width:200px" placeholder="商品 PID，如 TR-0030" value="${esc(ad.name)}" onchange="spAddSet('${L.k}','name',this.value)"><label class="row" style="gap:4px">结算价 ¥<input class="ip" type="number" style="width:90px" value="${ad.price}" onchange="spAddSet('${L.k}','price',this.value)"></label><label class="row" style="gap:4px">预估毛利率<input class="ip" type="number" style="width:64px" value="${ad.mg ?? ''}" onchange="spAddSet('${L.k}','mg',this.value)">%</label>${btns}${err}</div>` : ''}
+    ${rowList(L, l, 'pid')}`;
+}
+function fpLine(L, l, e) {
+  if (!FP_LINES.includes(L.k)) return '';
+  const veh = e ? e.vehicles : 0, ok = veh > 300;
+  if (S.v.fp === 'A' && !ok) return `<span class="hint">一口价：不可配置（需车辆 &gt; 300 台，当前 ${veh} 台）</span>`;
+  return `<span class="row" style="gap:6px"><span>一口价</span><span class="hint">${l.rows.length ? l.rows.length + ' 款' : '选填'}</span><a onclick="fpToggle('${L.k}')">${l.fpOpen ? '收起' : l.rows.length ? '编辑' : '+ 配置'}</a></span>`;
+}
+function batEditor(l) {
+  return `<table class="bpt"><thead><tr><th style="width:80px">品牌包</th><th>包含品牌（不可编辑）</th><th style="width:150px">折扣</th></tr></thead><tbody>${BAT_PACKS.map((p) => { const v = l.bp[p.id], bad = v != null && v !== '' && v < p.min;
+    return `<tr><td><b>${p.n}</b></td><td style="color:#5B6270">${p.brands}</td><td><label class="row" style="gap:4px"><input class="ip" type="number" style="width:70px;min-height:30px;${bad ? 'border-color:#B42318' : ''}" placeholder="≥${p.min}" value="${v ?? ''}" onchange="setBp('${p.id}',this.value)">%</label><div class="hint" style="font-size:12px;${bad ? 'color:#B42318' : ''}">下限 ≥ ${p.min}%</div></td></tr>`; }).join('')}</tbody></table>`;
+}
+function setBp(id, v) { S.f.lines.battery.bp[id] = v === '' ? null : Number(v); render(); }
+function spSummary(l) { const p = []; if (l.spDisc != null) p.push('特殊折扣 ' + l.spDisc + '%'); if (l.rows.length) p.push('一口价 ' + l.rows.length + ' 款'); return p.join(' · '); }
+function quoteModal() {
+  const f = S.f, e = f.ent ? ent(f.ent) : null, a = e ? activeQ(e.id) : null, errs = S.tried ? fErrors() : {};
+  const entOpts = S.ents.flatMap((e) => [e].concat(e.subs)).filter((x) => S.ents.includes(x) || x.id === f.ent).map((x) => `<option value="${x.id}" ${x.id === f.ent ? 'selected' : ''}>${x.name}</option>`).join('');
+  const sp = isSpecial(f);
+  const cur = (k) => a && f.type !== '新签' ? `<span class="hint">当前：${lineText(k, a.lines[k])}${(a.lines[k] && a.lines[k].rows || []).length ? ' + 一口价 ' + a.lines[k].rows.length + ' 款' : ''}</span>` : '';
+  const lines = LINES.map((L) => { const l = f.lines[L.k];
+    const c = a && f.type !== '新签' ? `<div class="hint" style="font-size:12px;margin-top:2px">当前 ${lineText(L.k, a.lines[L.k])}</div>` : '';
+    const body = l.mode === 'gen'
+      ? `<div class="tiers">${L.tiers.map((t) => `<button class="tc ${l.tier === t[0] ? 'on' : ''}" onclick="setTier('${L.k}','${t[0]}')">${l.tier === t[0] ? '<i class="ck">✓</i>' : ''}<b>${t[1]}</b><span>${t[0] === 'N' ? '无折扣' : '折扣' + t[0]}</span>${t[2] ? `<i class="mg ${mgCls(t[2])}">毛利${t[2].replace('约 ', '')}</i>` : ''}</button>`).join('')}</div>
+         <a class="swl" onclick="setMode('${L.k}','sp')">通用不满足？改用特殊报价</a>`
+      : `<div class="row" style="gap:18px;flex:1;flex-wrap:wrap"><span class="pill o">特殊报价</span>${L.k === 'battery' ? `<span class="hint">按品牌包分别设置折扣</span>` : `<label class="row" style="gap:6px">特殊折扣<input class="ip" type="number" style="width:76px;min-height:30px" placeholder="如 85" value="${l.spDisc ?? ''}" onchange="setSp('${L.k}',this.value)">%</label>${fpLine(L, l, e)}`}</div>
+         <a class="swl" onclick="setMode('${L.k}','gen')">返回通用档位</a>`;
+    return `<div class="lrow ${l.mode === 'sp' ? 'sp' : ''}"><div class="ln"><b>${L.n}</b>${L.k === 'other' ? `<div class="hint" style="font-size:11px;line-height:15px;margin-top:2px">除轮胎、保养、维修、蓄电池外的商品</div>` : ''}${c}</div><div class="lb">${body}</div></div>${l.mode === 'sp' && L.k === 'battery' ? `<div class="fpx">${batEditor(l)}</div>` : ''}${l.mode === 'sp' && l.fpOpen && FP_LINES.includes(L.k) ? `<div class="fpx">${fpEditor(L, l)}</div>` : ''}`; }).join('');
+  const vehInfo = e ? `<span class="hint" style="margin-left:10px">车辆 <b style="color:#1F2329">${e.vehicles}</b> 台</span>` : '';
+  return `<div class="mask"><div class="dlg"><div class="dh"><b>${f.typeLocked ? { 新签: '发起新签报价', 续约: '发起续约', 调价: '发起调价' }[f.type] : '发起报价'}</b><button class="btn sm" onclick="closeM()">关闭</button></div><div class="db">
+    ${f.fromRej ? '<div class="warn r">已带入原报价内容，可修改后重新提交</div>' : ''}
+    <div class="sec"><h3><span class="num">1</span>报价类型</h3>
+      ${f.typeLocked ? `<div class="row" style="gap:10px">${pill(f.type, TYPE_PILL[f.type])}<span class="hint">${{ 新签: '首次合作；审批通过后，运营关联合同激活', 续约: '合作到期续签：可调整适用范围、合作时间、报价方案；审批通过后由运营激活', 调价: '合作期内调价：适用范围、合作时间不变，只调整报价方案；选择某月 1 日生效，审批通过后自动生效，无需激活' }[f.type]}</span></div>`
+        : `<select class="ip" style="width:240px" onchange="setType(this.value)">${['新签', '续约', '调价'].map((t) => `<option ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`}
+      ${errs.type ? `<div class="err">${errs.type}</div>` : ''}</div>
+    <div class="sec"><h3><span class="num">2</span>企业与适用范围</h3>
+      <select class="ip" style="width:360px" ${f.locked ? 'disabled' : ''} onchange="S.f.ent=this.value;S.f.scope={mode:'self',subs:[],ws:false};render()"><option value="">请选择</option>${entOpts}</select>${errs.ent ? `<div class="err">${errs.ent}</div>` : ''}
+      ${e ? (f.type === '调价' ? `<div style="margin-top:12px" class="row"><b>共 ${scopeList(f).length} 家企业</b><span class="hint">${scopeText(f)} · 沿用当前报价，调价不可修改</span><a style="white-space:nowrap" data-n="${esc(JSON.stringify(scopeList(f)))}" onclick="showScope(this)">查看详情</a></div>` : `<div style="margin-top:12px">${scopeT(e, f)}</div>`) : ''}${errs.scope ? `<div class="err">${errs.scope}</div>` : ''}</div>
+    <div class="sec"><h3><span class="num">3</span>${f.type === '调价' ? '调价生效时间' : f.type === '续约' ? '续约合作时间' : '预计合作时间'}</h3>
+      ${f.type === '调价' && a ? `<div class="row" style="gap:28px"><div><div class="lbl">生效开始（每月 1 日）</div><select class="ip" style="width:200px" onchange="S.f.expStart=this.value;render()">${month1s(a.end).map((x) => `<option ${x === f.expStart ? 'selected' : ''}>${x}</option>`).join('')}</select></div><div><div class="lbl">生效结束（当前合同结束日）</div><b>${a.end}</b></div></div>
+        <div class="hint" style="margin-top:6px">可选当前报价结束日前的任一月 1 日；审批通过后到期自动生效、无需激活。若审批通过时所选日期已过，顺延至下一个月 1 日。原报价截止到生效日前一天。</div>`
+      : `<div class="grid g2">
+      <label><div class="lbl">开始</div><input class="ip" type="date" style="width:100%" value="${f.expStart}" onchange="S.f.expStart=this.value;render()"></label>
+      <label><div class="lbl">结束</div><input class="ip" type="date" style="width:100%" value="${f.expEnd}" onchange="S.f.expEnd=this.value;render()"></label></div>
+      <div class="hint" style="margin-top:6px">${f.type === '续约' ? '默认接在当前报价结束日之后；激活时以关联的续签合同时间为准' : '以合同为准，运营激活时关联合同带出时间'}</div>`}${errs.time ? `<div class="err">${errs.time}</div>` : ''}</div>
+    <div class="sec"><h3><span class="num">4</span>报价方案 ${sp ? pill('含特殊报价', 'o') : pill('通用报价', 'g')}</h3>
+      <div class="note"><b>特殊说明</b><span>所有优惠仅针对商品，工时费不享受优惠。</span></div>
+      ${lines}${errs.lines ? `<div class="err">${errs.lines}</div>` : ''}</div>
+    <div class="sec"><h3><span class="num">5</span>${f.type === '调价' ? '调价原因' : sp ? '特殊报价理由' : '报价说明'} <span class="hint" style="font-weight:400">${sp || f.type === '调价' ? '必填' : '选填'}</span></h3>
+      <textarea class="ip" style="width:100%;min-height:70px;padding:8px" onchange="S.f.reason=this.value">${esc(f.reason)}</textarea>${errs.reason ? `<div class="err">${errs.reason}</div>` : ''}
+      <button class="btn sm" style="margin-top:8px">上传附件</button></div>
+  </div><div class="df"><span class="hint">审批流：商务发起 → ${CHAIN.join(' → ')}；${f.type === '调价' ? '通过后按所选月 1 日自动生效' : '通过后由运营激活'}</span><span class="row"><button class="btn" onclick="closeM()">取消</button><button class="btn pri" onclick="toConfirm()">提交审批</button></span></div></div></div>`;
+}
+function drawerModal() {
+  const f = S.f, e = f.ent ? ent(f.ent) : null, L = LINES.find((x) => x.k === S.drawer), l = f.lines[L.k];
+  return `<div class="mask" style="z-index:20;align-items:center"><div class="dlg sm"><div class="dh"><b>特殊报价 · ${L.n}</b><span class="hint">通用档位不满足时使用，需填写理由</span></div><div style="padding:16px 22px">${spBody(L, l, e)}</div>
+    <div class="df"><a onclick="clearSp('${L.k}')" style="color:#B42318">清空特殊报价</a><button class="btn pri" onclick="S.drawer=null;render()">完成</button></div></div></div>`;
+}
+function confirmModal() {
+  const f = S.f, e = ent(f.ent), q = { type: f.type, scope: f.scope, expStart: f.expStart, expEnd: f.expEnd, lines: cleanLines(f.lines), reason: f.reason || '—', doc: '提交后生成' };
+  const fpWarn = e.vehicles <= 300 && FP_LINES.some((k) => f.lines[k].mode === 'sp' && f.lines[k].rows.length);
+  return `<div class="mask" style="z-index:20;align-items:center"><div class="dlg sm" style="width:min(880px,94vw);max-width:none"><div class="dh"><b>最终报价单 · 请确认</b><span class="hint">${e.name} · 生成于 ${TODAY}</span></div><div style="padding:18px 22px;max-height:66vh;overflow-y:auto">
+    <div class="warn b" style="margin-bottom:12px">请逐项核对以下报价内容，提交后将进入审批（${CHAIN.join(' → ')}），审批期间不可修改。</div>
+    ${fpWarn ? `<div class="warn o" style="margin-bottom:12px">提醒：该企业车辆数未超过 300 台，含一口价的报价审核将被驳回。</div>` : ''}${quoteBlock(q, true)}
+    <label class="row" style="gap:8px;margin-top:14px;cursor:pointer"><input type="checkbox" ${S.ack ? 'checked' : ''} onchange="S.ack=this.checked;render()"> 我已核对报价单，确认价格、适用范围及时间无误</label></div>
+    <div class="df"><span class="hint">确认后提交审批</span><span class="row"><button class="btn" onclick="S.modal='quote';render()">返回修改</button><button class="btn pri" ${S.ack ? '' : 'disabled'} onclick="submitQ()">确认提交</button></span></div></div></div>`;
+}
+
+/* ---------- 激活 ---------- */
+function openActivate(id) {
+  S.act = { id, has: true, contract: '', start: '', end: '', cs: '', found: null, tried: false };
+  S.modal = 'activate'; render();
+}
+function setHas(v) { Object.assign(S.act, { has: v, contract: '', start: '', end: '', cs: '', found: null }); render(); }
+function lookupContract(no) { const q = S.quotes.find((x) => x.id === S.act.id), c = (CONTRACTS[q.ent] || []).find((x) => x.no === no.trim().toUpperCase());
+  Object.assign(S.act, { contract: no.trim(), found: no.trim() ? !!c : null }, c ? { start: c.start, end: c.end, cs: c.start } : { start: '', end: '', cs: '' }); render(); }
+
+function actErr() {
+  const t = S.act, q = S.quotes.find((x) => x.id === t.id), a = activeQ(q.ent);
+  if (t.has) { if (!t.contract) return '请输入合同编号'; if (!t.found) return '未查询到该合同，请核对合同编号';
+    if (!t.start || d(t.start) < d(t.cs) || d(t.start) >= d(t.end)) return `开始时间需在合同期内（${t.cs} ~ ${t.end}）`; }
+  else { if (!t.start || !t.end) return '请填写报价开始和结束时间'; if (d(t.end) <= d(t.start)) return '结束时间需晚于开始时间'; }
+  if (q.type === '续约' && a && d(t.start) <= d(a.end)) return `续约开始时间需晚于当前报价结束日 ${a.end}`;
+  return '';
+}
+function activateModal() {
+  const t = S.act, q = S.quotes.find((x) => x.id === t.id), e = ent(q.ent), err = t.tried ? actErr() : '', cs = CONTRACTS[q.ent] || [];
+  return `<div class="mask" style="align-items:center"><div class="dlg sm" style="width:min(820px,94vw);max-width:none"><div class="dh"><b>激活报价</b><span class="hint">${e.name} · ${q.type} · ${q.doc}</span></div><div style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;max-height:70vh;overflow-y:auto">
+    <div class="row" style="gap:24px"><span class="lbl" style="margin:0">关联合同</span>
+      <label class="row" style="gap:6px;cursor:pointer"><input type="radio" name="has" ${t.has ? 'checked' : ''} onchange="setHas(true)">有合同</label>
+      <label class="row" style="gap:6px;cursor:pointer"><input type="radio" name="has" ${t.has ? '' : 'checked'} onchange="setHas(false)">无合同</label></div>
+    ${t.has ? `<div class="grid g3">
+      <label><div class="lbl">合同编号 *</div><input class="ip" style="width:100%" placeholder="输入合同编号${cs.length ? '，示例：' + cs[cs.length - 1].no : ''}" value="${esc(t.contract)}" onchange="lookupContract(this.value)">${t.found === true ? '<div class="hint" style="margin-top:4px;color:#1E7B45">✓ 已查询到合同，时间已带出</div>' : t.found === false ? '<div class="err" style="margin:4px 0 0">未查询到该合同</div>' : ''}</label>
+      <label><div class="lbl">报价开始（可修改，需在合同期内）</div><input class="ip" type="date" style="width:100%" value="${t.start}" ${t.found ? '' : 'disabled'} onchange="S.act.start=this.value;render()"></label>
+      <label><div class="lbl">报价结束（= 合同结束，不可修改）</div><input class="ip" type="date" style="width:100%" value="${t.end}" disabled></label></div>`
+    : `<div class="grid g2">
+      <label><div class="lbl">报价开始 *</div><input class="ip" type="date" style="width:100%" value="${t.start}" onchange="S.act.start=this.value;render()"></label>
+      <label><div class="lbl">报价结束 *</div><input class="ip" type="date" style="width:100%" value="${t.end}" onchange="S.act.end=this.value;render()"></label></div>
+      <div class="warn o" style="margin:0">无合同激活：报价时间由运营手动填写，请确认已获得业务授权。</div>`}
+    <div class="hint">报价预计合作时间：${q.expStart} ~ ${q.expEnd}</div>
+    ${err ? `<div class="err" style="margin:0">${err}</div>` : ''}
+    <div>${quoteBlock(Object.assign({}, q, { start: null }))}</div></div>
+    <div class="df"><span class="hint">运营激活</span><span class="row"><button class="btn" onclick="closeM()">取消</button><button class="btn pri" onclick="doActivate()">确认激活</button></span></div></div></div>`;
+}
+function doActivate() {
+  S.act.tried = true; if (actErr()) { render(); return; }
+  const t = S.act, q = S.quotes.find((x) => x.id === t.id), a = activeQ(q.ent);
+  q.start = t.start; q.end = t.end; q.contract = t.has ? t.contract : '无合同';
+  if (q.type === '调价' && a) { a.end = addDays(t.start, -1); q.status = d(t.start) <= d(TODAY) ? 'active' : 'scheduled'; if (q.status === 'active') { a.status = 'ended'; a.endWhy = '被调价替代'; } }
+  else if (q.type === '续约') { q.status = d(t.start) <= d(TODAY) ? 'active' : 'scheduled'; if (q.status === 'active' && a) { a.status = 'ended'; a.endWhy = '被续约替代'; } }
+  else { q.status = d(t.start) <= d(TODAY) ? 'active' : 'scheduled'; const e = ent(q.ent); if (q.status === 'active') e.coop = '合作中'; }
+  S.modal = null; render();
+}
+
+/* ---------- 动作 ---------- */
+function detail(id) { S.detail = id; S.modal = 'detail'; render(); }
+let _dl;
+setTimeout(() => { try { _dl = window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null); } catch (e) { _dl = Promise.resolve(null); } }, 0);
+async function exportXls(id) {
+  const q = S.quotes.find((x) => x.id === id), e = ent(q.ent), R = [];
+  R.push(['报价单', e.name], ['审批单号', q.doc], ['报价类型', q.type], ['状态', ST[q.status][0]], ['报价时间', q.start ? q.start + ' ~ ' + q.end : '激活时确认'], ['预计合作时间', q.expStart + ' ~ ' + q.expEnd], ['关联合同', q.contract || ''], ['适用企业范围', `共 ${scopeList(q).length} 家：` + scopeList(q).join('、')], ['发起人', q.by || ''], ['发起时间', q.at || ''], ['原因说明', q.reason], []);
+  R.push(['业务线', '报价方式', '折扣', '一口价类别', '一口价商品', '结算价', '4L 结算价', '1L 结算价', '预估毛利率']);
+  LINES.forEach((L) => { const l = q.lines[L.k] || {}, t = l.tier && L.tiers.find((x) => x[0] === l.tier);
+    const disc = hasBp(l) ? BAT_PACKS.map((p) => p.n + ' ' + l.bp[p.id] + '%').join('；') : l.spDisc != null ? l.spDisc + '%' : t ? (t[0] === 'N' ? '无折扣' : '折扣' + t[0] + ' ' + t[1]) : '';
+    R.push([L.n, isSpLine(l) ? '特殊报价' : '通用报价', disc]);
+    (l.rows || []).forEach((x) => R.push(['', '', '', { oil: '机油', filter: '机滤' }[x.kind] || '轮胎', x.name, x.kind === 'oil' ? '' : x.price, x.kind === 'oil' ? x.p4 : '', x.kind === 'oil' ? x.p1 : '', x.mg != null ? x.mg + '%' : ''])); });
+  R.push(['工时费', '', '不享受任何优惠']);
+  const name = `报价单_${e.name}_${q.doc}`;
+  let data, ext;
+  if (window.XLSX) { const ws = XLSX.utils.aoa_to_sheet(R); ws['!cols'] = [{ wch: 14 }, { wch: 12 }, { wch: 22 }, { wch: 10 }, { wch: 34 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '报价单'); data = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }); ext = 'xlsx'; }
+  else { data = '\ufeff' + R.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'); ext = 'csv'; }
+  const dl = _dl ? await _dl.catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename: `${name}.${ext}`, data }); } catch (err) { if (err && err.code !== 'declined') alertMsg('导出未完成：' + (err.message || err.code)); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: ext === 'xlsx' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv' })); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); a.remove();
+}
+function alertMsg(m) { S.toast = m; render(); setTimeout(() => { S.toast = null; render(); }, 3000); }
+function detailModal() {
+  const q = S.quotes.find((x) => x.id === S.detail), e = ent(q.ent);
+  return `<div class="mask" style="align-items:center"><div class="dlg sm"><div class="dh"><b>报价详情 · ${e.name} ${pill(ST[q.status][0], ST[q.status][1])}</b><span class="row"><button class="btn sm" onclick="exportXls('${q.id}')">⤓ 导出 Excel</button><button class="btn sm" onclick="closeM()">关闭</button></span></div><div style="padding:18px 22px">
+    ${q.status === 'pending' ? `<div class="lbl">审批进度</div><div class="steps" style="margin-bottom:10px">${stepsHtml(q)}</div><div class="demo-box" style="margin:0 0 14px"><span class="hint">原型演示：</span><button class="btn sm" onclick="approve('${q.id}')">通过当前节点</button><button class="btn sm" onclick="reject('${q.id}')">驳回</button></div>` : ''}
+    ${q.endWhy ? `<div class="warn n" style="margin-bottom:12px"><b>${ST[q.status][0]}：</b>${esc(q.endWhy)}</div>` : ''}
+    ${q.status === 'rejected' ? `<div class="warn r" style="margin-bottom:12px">${esc(q.why)}</div>` : ''}${quoteBlock(q)}</div></div></div>`;
+}
+function go(id) { S.cur = id; S.screen = 'mgmt'; render(); window.scrollTo(0, 0); }
+function back() { S.screen = 'list'; render(); }
+function closeM() { S.modal = null; S.drawer = null; render(); }
+function setScope(m) { const e = ent(S.f.ent); S.f.scope = { mode: m, subs: m === 'all' ? e.subs.map((x) => x.id) : [] }; render(); }
+function setWs(on) { S.f.scope.ws = on; if (!on) S.f.scope.subs = []; syncMode(); render(); }
+function syncMode() { const e = ent(S.f.ent), n = S.f.scope.subs.length; S.f.scope.mode = S.f.scope.ws === false ? 'self' : n && n === e.subs.length ? 'all' : 'part'; }
+function toggleSub(id, on) { const s = S.f.scope.subs; S.f.scope.subs = on ? (s.includes(id) ? s : s.concat(id)) : s.filter((x) => x !== id); syncMode(); render(); }
+function scopeAll(on) { const e = ent(S.f.ent); S.f.scope.subs = on ? e.subs.map((x) => x.id) : []; syncMode(); render(); }
+function setTier(k, t) { const l = S.f.lines[k]; l.tier = t; render(); }
+function setSp(k, v) { S.f.lines[k].spDisc = v === '' ? null : Number(v); render(); }
+function spToggle(k) { S.f.lines[k].spOpen = !S.f.lines[k].spOpen; render(); }
+function openDrawer(k) { S.drawer = k; render(); }
+function clearSp(k) { const l = S.f.lines[k]; l.spDisc = null; l.rows = []; S.drawer = null; render(); }
+function setMode(k, m) { const l = S.f.lines[k]; l.mode = m; if (m === 'sp') { l.tier = null; if (l.spDisc == null) l.spDisc = null; } else { l.spDisc = null; l.rows = []; l.fpOpen = false; l.bp = { p1: null, p2: null, p3: null }; } render(); }
+function fpToggle(k) { S.f.lines[k].fpOpen = !S.f.lines[k].fpOpen; render(); }
+function spRow(k, i, f, v) { S.f.lines[k].rows[i][f] = v === '' ? '' : Number(v); }
+function spDel(k, i) { S.f.lines[k].rows.splice(i, 1); render(); }
+function spAddOpen(k, kind) { S.f.lines[k].add = { kind: kind || 'pid', name: '', brand: '', series: '', liter: '', price: '', err: '' }; render(); }
+function spAddCancel(k) { S.f.lines[k].add = null; render(); }
+function spAddSet(k, f, v) { S.f.lines[k].add[f] = v; }
+function spAddOk(k) { const x = S.f.lines[k], a = x.add;
+  if (a.kind === 'oil') { if (!a.brand || !(a.sel || []).length) { a.err = '请选择品牌和至少一个系列'; render(); return; }
+    let n = 0; a.sel.forEach((sr) => { const name = `${a.brand} · ${sr}`; if (!x.rows.some((r) => r.name === name)) { x.rows.unshift({ kind: 'oil', name, p4: '', p1: '' }); n++; } });
+    x.add = null; x.msg = `已添加 ${n} 个系列，请填写 4L / 1L 结算价`; render(); return; }
+  let name;
+  if (a.kind === 'filter') { if (!a.brand) { a.err = '请选择品牌'; render(); return; } name = a.brand; }
+  else { const pid = a.name.trim().toUpperCase(), pn = TIRE_CAT[pid]; if (!pn) { a.err = 'PID 无效：商品不存在或已下架（示例可用 TR-0030 / 0031 / 0032）'; render(); return; } name = pn + '（' + pid + '）'; }
+  if (!(Number(a.price) > 0)) { a.err = '请填写结算价'; render(); return; }
+  if (a.kind === 'pid' && !(a.mg !== '' && a.mg != null && Number(a.mg) > -100 && Number(a.mg) < 100)) { a.err = '请填写预估毛利率'; render(); return; }
+  if (x.rows.some((r) => r.name === name)) { a.err = '该商品已配置'; render(); return; }
+  x.rows.unshift(a.kind === 'pid' ? { kind: 'pid', name, price: Number(a.price), mg: Number(a.mg) } : { kind: a.kind, name, price: Number(a.price) }); x.add = null; x.msg = ''; render(); }
+function oilAll(on) { const a = S.f.lines.maint.add; a.sel = on ? (OIL_CAT[a.brand] || []).slice() : []; render(); }
+function oilSel(x, on) { const a = S.f.lines.maint.add; a.sel = (a.sel || []).filter((y) => y !== x); if (on) a.sel.push(x); render(); }
+function spImport(k) { const x = S.f.lines[k]; let n = 0; Object.entries(TIRE_CAT).forEach(([pid, nm], i) => { const name = nm + '（' + pid + '）'; if (!x.rows.some((r) => r.name === name)) { x.rows.unshift({ kind: 'pid', name, price: 600 + i * 20, mg: [11, 9, 13][i % 3] }); n++; } });
+  x.msg = `批量导入完成：有效 ${n} 条已导入，1 条无效 PID（TR-9999）已忽略（示例）`; render(); }
+function setV(k, v) { S.v[k] = v; if (S.f && k === 'scope' && S.f.ent) syncMode(); render(); }
+function toConfirm() { const ta = document.querySelector('.dlg textarea'); if (ta) S.f.reason = ta.value; S.tried = true; if (Object.keys(fErrors()).length) { render(); return; } S.modal = 'confirm'; S.ack = false; render(); }
+function cleanLines(lines) { const o = {}; LINES.forEach((L) => { const l = lines[L.k]; o[L.k] = l.mode === 'sp' ? (L.k === 'battery' ? { tier: null, spDisc: null, rows: [], bp: { ...l.bp } } : { tier: null, spDisc: l.spDisc, rows: JSON.parse(JSON.stringify(l.rows)) }) : { tier: l.tier, spDisc: null, rows: [] }; }); return o; }
+function submitQ() {
+  const f = S.f;
+  S.quotes.push({ id: 'q' + (seq++), ent: f.ent, type: f.type, scope: f.scope, expStart: f.expStart, expEnd: f.expEnd, lines: cleanLines(f.lines), reason: f.reason.trim() || '—', by: '我（商务）', at: TODAY + ' 15:30', status: 'pending', step: 0, doc: 'SP-20261222' + String(seq).padStart(2, '0') });
+  S.modal = null; go(f.ent);
+}
+function approve(id) { const q = S.quotes.find((x) => x.id === id); q.step++;
+  if (q.step >= CHAIN.length) {
+    if (q.type === '调价') { const a = activeQ(q.ent), st = d(q.expStart) >= d(nextMonth1(TODAY)) ? q.expStart : nextMonth1(TODAY); q.start = st; q.end = a ? a.end : q.expEnd; q.status = 'scheduled'; if (a) a.cutTo = addDays(st, -1); }
+    else q.status = 'toActivate';
+  }
+  render(); }
+function reject(id) { const q = S.quotes.find((x) => x.id === id); q.status = 'rejected'; q.why = CHAIN[q.step] + '驳回：示例：请调整价格'; render(); }
+function setQ(id, k) { S.quotes.find((x) => x.id === id)[k] = true; render(); }
+render();
+</script>
+</body>
+</html>
